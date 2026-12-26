@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Lightweight static checks for the Elector Status mod.
+"""Lightweight static checks for the mods in this repo (Elector Status, Character Booster).
 
 This is NOT a substitute for loading the mod in CK3. It catches mechanical
 mistakes (unbalanced braces, missing loc keys, bad encoding, slot-count drift,
 accidental vanilla overrides, iterator names absent from the game binary)
 before you spend a game launch on them.
 
-Usage: python3 scripts/validate.py [--no-game]
-  --no-game   skip checks that need the local CK3 install
+Usage: python3 scripts/validate.py [--no-game] [--record-cbs]
+  --no-game      skip checks that need the local CK3 install
+  --record-cbs   accept the installed game's casus belli rules as the reviewed ones
+                 (run after re-checking the War Planner against a new game version)
 Config: CK3_GAME_DIR env var or config/local.env (see config/local.env.example).
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -21,6 +25,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 MOD = REPO / "elector_status"
+BOOSTER = REPO / "character_booster"
+MODS = (MOD, BOOSTER)
 DEFAULT_GAME_DIR = (
     Path.home()
     / "Library/Application Support/Steam/steamapps/common/Crusader Kings III/game"
@@ -67,7 +73,7 @@ def game_dir() -> Path:
 
 def check_script_files() -> dict[str, str]:
     texts: dict[str, str] = {}
-    for p in sorted(MOD.rglob("*.txt")):
+    for p in sorted(p for mod in MODS for p in mod.rglob("*.txt")):
         raw = p.read_bytes()
         if not raw.startswith(BOM):
             err(f"{rel(p)}: missing UTF-8 BOM (CK3 logs 'should be in utf8-bom encoding')")
@@ -88,8 +94,7 @@ def check_script_files() -> dict[str, str]:
 
 def check_localization() -> dict[str, str]:
     keys: dict[str, str] = {}
-    loc_dir = MOD / "localization"
-    for p in sorted(loc_dir.rglob("*.yml")):
+    for p in sorted(p for mod in MODS for p in (mod / "localization").rglob("*.yml")):
         raw = p.read_bytes()
         if not raw.startswith(BOM):
             err(f"{rel(p)}: missing UTF-8 BOM (CK3 ignores the file without it)")
@@ -239,12 +244,117 @@ def check_tooltip_drift(loc: dict[str, str], gdir: Path) -> None:
         notes.append(f"{TOOLTIP_KEY} override matches current vanilla text")
 
 
+PLANNER_EFFECTS = "elector_status/common/scripted_effects/elector_status_war_planner_effects.txt"
+PLANNER_GUI = MOD / "gui/elector_status_war_planner.gui"
+PLANNER_CBS = REPO / "scripts/war_planner_cbs.json"
+CB_USES = {"sized", "unsized", "skipped"}
+
+
+def check_window(path: Path, texts: dict[str, str], loc: dict[str, str]) -> None:
+    """Text keys and scripted guis used by a .gui file must exist."""
+    gui = path.read_text(encoding="utf-8-sig")
+    code = strip_comments_and_strings(gui)
+    if code.count("{") != code.count("}"):
+        err(f"{rel(path)}: unbalanced braces")
+    for key in set(re.findall(r'\b(?:text|tooltip) = "([a-z_]\w+)"', gui)):
+        if key not in loc:
+            err(f"{rel(path)}: loc key {key} not defined")
+    guis = "\n".join(t for p, t in texts.items() if "/scripted_guis/" in p)
+    for name in set(re.findall(r"GetScriptedGui\( '(\w+)' \)", gui)):
+        if not re.search(rf"^{name} = \{{", guis, re.M):
+            err(f"{rel(path)}: scripted gui {name} not defined")
+
+
+def check_booster(texts: dict[str, str], loc: dict[str, str]) -> None:
+    gui_path = BOOSTER / "gui/character_booster_window.gui"
+    check_window(gui_path, texts, loc)
+    gui = gui_path.read_text(encoding="utf-8-sig")
+    amounts = texts.get("character_booster/common/script_values/character_booster_amounts.txt", "")
+    defined = set(re.findall(r"^(character_booster_\w+) = -?[\d.]+", amounts, re.M))
+    script = strip_comments_and_strings("\n".join(t for p, t in texts.items() if p.startswith("character_booster/")))
+    wanted = {f"character_booster_{row}_{size}" for row in re.findall(r"ROW = (\w+)", script)
+              for size in ("small", "medium", "large")}
+    shown = set(re.findall(r"ScriptValue\( '(character_booster_\w+_(?:small|medium|large))' \)", gui))
+    if not (defined == wanted == shown):
+        err(f"Character Booster amounts differ between amounts file, effects and labels: {(defined ^ wanted) | (defined ^ shown)}")
+    if "elector_status" in script + gui:
+        err("character_booster must stay independent of elector_status")
+    notes.append(f"Character Booster: {len(defined)} amounts match their buttons and labels")
+
+
+def check_planner(texts: dict[str, str], loc: dict[str, str]) -> None:
+    """Slot counts, CB names, and window text of the War Planner."""
+    effects = texts.get(PLANNER_EFFECTS, "")
+    filled = [int(n) for n in re.findall(r"elector_status_wp_slot_effect = \{ N = (\d+)", effects)]
+    cleared = [int(n) for n in re.findall(r"elector_status_wp_clear_slot_effect = \{ N = (\d+)", effects)]
+    n = len(filled)
+    if not n or sorted(filled) != list(range(n)) or cleared != list(range(n)):
+        err(f"War Planner slots differ: filled {filled}, cleared {cleared}")
+    for key in ("elector_status_wp_world_wars", "elector_status_wp_world_recruits"):
+        if f"Top {n} shown" not in loc.get(key, ""):
+            err(f"{key} should say 'Top {n} shown'")
+
+    for route in set(re.findall(r"elector_status_wp_c_route value = flag:(\w+)", effects)):
+        if f"elector_status_wp_how_{route}" not in loc:
+            err(f"recruit route {route} has no loc key elector_status_wp_how_{route}")
+
+    check_window(PLANNER_GUI, texts, loc)
+    for key, value in loc.items():
+        # Names inside GetGlobalVariable are variables, not text.
+        value = re.sub(r"GetGlobalVariable\( '\w+' \)", "", value)
+        for ref in re.findall(r"'(elector_status_wp_\w+)'", value):
+            if ref not in loc and not any(k.startswith(ref) for k in loc):
+                err(f"loc key {key} refers to undefined {ref}")
+
+    cbs = json.loads(PLANNER_CBS.read_text())
+    code = strip_comments_and_strings("\n".join(t for p, t in texts.items() if "war_planner" in p))
+    for cb, entry in cbs.items():
+        used = re.search(rf"\b{cb}\b", code) is not None
+        if entry["use"] not in CB_USES:
+            err(f"{PLANNER_CBS.name}: {cb} has unknown use {entry['use']!r}")
+        elif used != (entry["use"] != "skipped"):
+            err(f"{PLANNER_CBS.name}: {cb} is marked {entry['use']} but the planner {'uses' if used else 'does not use'} it")
+        if used and f"elector_status_wp_cb_{cb}" not in loc:
+            err(f"War Planner has no name for {cb} (elector_status_wp_cb_{cb})")
+    notes.append(f"War Planner: {n} slots, {sum(e['use'] != 'skipped' for e in cbs.values())} war types named")
+
+
+def vanilla_cbs(gdir: Path) -> dict[str, str]:
+    """Hash of every vanilla casus belli, ignoring comments and whitespace."""
+    out: dict[str, str] = {}
+    for f in sorted((gdir / "common/casus_belli_types").glob("*.txt")):
+        text = "\n".join(line.split("#", 1)[0] for line in f.read_text(encoding="utf-8-sig").splitlines())
+        for m in re.finditer(r"^(\w+)\s*=\s*\{.*?^\}", text, re.M | re.S):
+            out[m.group(1)] = hashlib.sha256(" ".join(m.group(0).split()).encode()).hexdigest()[:12]
+    return out
+
+
+def check_planner_cb_drift(gdir: Path, record: bool) -> None:
+    cbs = json.loads(PLANNER_CBS.read_text())
+    vanilla = vanilla_cbs(gdir)
+    for cb in vanilla.keys() - cbs.keys():
+        err(f"new vanilla casus belli {cb}: decide how the War Planner treats it and add it to {PLANNER_CBS.name}")
+    for cb in cbs.keys() - vanilla.keys():
+        err(f"vanilla casus belli {cb} is gone; remove it from the War Planner and {PLANNER_CBS.name}")
+    if record:
+        for cb in cbs.keys() & vanilla.keys():
+            cbs[cb]["vanilla"] = vanilla[cb]
+        PLANNER_CBS.write_text(json.dumps(cbs, indent="\t") + "\n")
+        notes.append(f"recorded the installed rules in {PLANNER_CBS.name}")
+        return
+    for cb, entry in cbs.items():
+        if entry["use"] != "skipped" and cb in vanilla and entry.get("vanilla") != vanilla[cb]:
+            err(f"vanilla changed casus belli {cb}: re-check its rules in the War Planner, then run --record-cbs")
+    notes.append(f"all {len(vanilla)} vanilla casus belli are accounted for")
+
+
 def check_no_vanilla_overrides(gdir: Path) -> None:
-    for p in MOD.rglob("*"):
-        if p.is_file() and p.name != "descriptor.mod":
-            vanilla = gdir / p.relative_to(MOD)
-            if vanilla.exists():
-                err(f"{rel(p)} overrides vanilla file {vanilla}")
+    for mod in MODS:
+        for p in mod.rglob("*"):
+            if p.is_file() and p.name not in ("descriptor.mod", ".DS_Store"):
+                vanilla = gdir / p.relative_to(mod)
+                if vanilla.exists():
+                    err(f"{rel(p)} overrides vanilla file {vanilla}")
     notes.append("no mod file path collides with a vanilla file")
 
 
@@ -266,19 +376,23 @@ def check_iterators_in_binary(texts: dict[str, str], gdir: Path) -> None:
 
 def main() -> int:
     use_game = "--no-game" not in sys.argv[1:]
-    if not (MOD / "descriptor.mod").is_file():
-        err("elector_status/descriptor.mod missing")
+    for mod in MODS:
+        if not (mod / "descriptor.mod").is_file():
+            err(f"{mod.name}/descriptor.mod missing")
     texts = check_script_files()
     loc = check_localization()
     check_loc_references(texts, loc)
     check_events(texts)
     check_slots(texts, loc)
     check_tooltip(texts, loc)
+    check_planner(texts, loc)
+    check_booster(texts, loc)
     if use_game:
         gdir = game_dir()
         if gdir.is_dir():
             check_no_vanilla_overrides(gdir)
             check_tooltip_drift(loc, gdir)
+            check_planner_cb_drift(gdir, "--record-cbs" in sys.argv[1:])
             check_iterators_in_binary(texts, gdir)
         else:
             notes.append(f"skipped game checks (CK3 game dir not found: {gdir})")

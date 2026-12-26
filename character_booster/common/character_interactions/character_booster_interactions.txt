@@ -1,0 +1,26 @@
+﻿# Right-click any character: opens the window on them straight away.
+character_booster_interaction = {
+	category = interaction_category_friendly
+	icon = gift
+	desc = character_booster_interaction_desc
+
+	auto_accept = yes
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	show_effects_in_notification = no
+	needs_confirmation = { always = no }
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = { is_alive = yes }
+	}
+
+	# Players only; the AI never considers this interaction.
+	is_available = {
+		is_ai = no
+	}
+
+	on_accept = {
+		scope:actor = { character_booster_open_effect = { TARGET = scope:recipient } }
+	}
+}

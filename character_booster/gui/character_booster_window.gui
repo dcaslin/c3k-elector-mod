@@ -1,0 +1,764 @@
+﻿# Character Booster window and HUD button. Added through gui/scripted_widgets, so no
+# vanilla file is touched. The open window is global variable character_booster_open; the chosen
+# character is character_booster_target (unset = the player). The tab is a UI-only variable.
+
+types character_booster_types {
+	# One line: name, current value, three buttons. The scripted gui in the datacontext
+	# decides what the buttons do; Character is who it happens to.
+	type character_booster_row = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+		margin = { 10 3 }
+		background = { using = Background_Area }
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			autoresize = no
+			size = { 180 30 }
+			align = left|nobaseline
+			block "label" {}
+		}
+		text_single = {
+			size = { 170 30 }
+			autoresize = no
+			align = right|nobaseline
+			default_format = "#high"
+			block "value" {}
+		}
+		spacer = { size = { 6 1 } }
+		button_standard_small = {
+			size = { 84 32 }
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'small' ) ).End )]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'small' ) ).End )]"
+			block "small" {  }
+		}
+		button_standard_small = {
+			size = { 84 32 }
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'medium' ) ).End )]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'medium' ) ).End )]"
+			block "medium" {  }
+		}
+		button_standard_small = {
+			size = { 84 32 }
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'large' ) ).End )]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'large' ) ).End )]"
+			block "large" {  }
+		}
+	}
+
+	type character_booster_trait_row = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+		margin = { 6 3 }
+		background = { using = Background_Area }
+
+		icon = {
+			size = { 36 36 }
+			texture = "[Trait.GetIcon( Character.Self )]"
+		}
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			autoresize = no
+			size = { 150 30 }
+			align = left|nobaseline
+			block "label" { text = "character_booster_trait_name" }
+		}
+		text_single = {
+			size = { 90 30 }
+			autoresize = no
+			align = right|nobaseline
+			text = "character_booster_trait_value"
+		}
+		spacer = { size = { 6 1 } }
+		button_standard_small = {
+			size = { 84 32 }
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'small' ) ).End )]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'small' ) ).End )]"
+			block "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_trait_small' )|0]" }
+		}
+		button_standard_small = {
+			size = { 84 32 }
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'medium' ) ).End )]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'medium' ) ).End )]"
+			block "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_trait_medium' )|0]" }
+		}
+		button_standard_small = {
+			size = { 84 32 }
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'large' ) ).End )]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'size', MakeScopeFlag( 'large' ) ).End )]"
+			block "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_trait_large' )|0]" }
+		}
+	}
+
+	# Everything below the title bar. Expects Character.
+	type character_booster_body = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		spacing = 8
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 12
+			margin = { 10 6 }
+			background = { using = Background_Area_Dark }
+
+			portrait_head_small = {}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 460
+					using = Font_Size_Medium
+					text = "character_booster_target_name"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 460
+					text = "character_booster_target_skills"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 460
+					text = "character_booster_target_resources"
+				}
+				text_single = {
+					visible = "[Not( Character.IsAlive )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 460
+					text = "character_booster_target_dead"
+				}
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 6
+				button_standard_small = {
+					size = { 150 32 }
+					onclick = "[GetScriptedGui( 'character_booster_select_self' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'character_booster_select_self' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Character.IsLocalPlayer]"
+					text = "character_booster_select_self"
+				}
+				button_standard_small = {
+					size = { 150 32 }
+					onclick = "[GetScriptedGui( 'character_booster_select_heir' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'character_booster_select_heir' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[ObjectsEqual( Character.Self, GetPlayer.GetPlayerHeir.Self )]"
+					text = "character_booster_select_heir"
+				}
+				button_standard_small = {
+					size = { 150 32 }
+					onclick = "[GetScriptedGui( 'character_booster_select_spouse' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'character_booster_select_spouse' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[ObjectsEqual( Character.Self, GetPlayer.GetPrimarySpouse.Self )]"
+					text = "character_booster_select_spouse"
+				}
+			expand = {}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			button_tab = {
+				onclick = "[GetVariableSystem.Set( 'character_booster_tab', 'resources' )]"
+				down = "[Or( Not( GetVariableSystem.Exists( 'character_booster_tab' ) ), GetVariableSystem.HasValue( 'character_booster_tab', 'resources' ) )]"
+				blockoverride "tab_label" { text = "character_booster_tab_resources" }
+			}
+			button_tab = {
+				onclick = "[GetVariableSystem.Set( 'character_booster_tab', 'attributes' )]"
+				down = "[GetVariableSystem.HasValue( 'character_booster_tab', 'attributes' )]"
+				blockoverride "tab_label" { text = "character_booster_tab_attributes" }
+			}
+			button_tab = {
+				onclick = "[GetVariableSystem.Set( 'character_booster_tab', 'lifestyles' )]"
+				down = "[GetVariableSystem.HasValue( 'character_booster_tab', 'lifestyles' )]"
+				blockoverride "tab_label" { text = "character_booster_tab_lifestyles" }
+			}
+			button_tab = {
+				onclick = "[GetVariableSystem.Set( 'character_booster_tab', 'traits' )]"
+				down = "[GetVariableSystem.HasValue( 'character_booster_tab', 'traits' )]"
+				blockoverride "tab_label" { text = "character_booster_tab_traits" }
+			}
+		}
+
+		vbox = {
+			visible = "[Or( Not( GetVariableSystem.Exists( 'character_booster_tab' ) ), GetVariableSystem.HasValue( 'character_booster_tab', 'resources' ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_renown' )]"
+				blockoverride "label" { text = "character_booster_renown" }
+				blockoverride "value" { visible = "[Character.HasDynasty]" raw_text = "[Character.GetDynasty.GetPrestige|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_renown_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_renown_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_renown_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_prestige' )]"
+				blockoverride "label" { text = "character_booster_prestige" }
+				blockoverride "value" { raw_text = "[Character.GetPrestige|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_prestige_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_prestige_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_prestige_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_piety' )]"
+				blockoverride "label" { text = "character_booster_piety" }
+				blockoverride "value" { raw_text = "[Character.GetPiety|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_piety_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_piety_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_piety_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_gold' )]"
+				blockoverride "label" { text = "character_booster_gold" }
+				blockoverride "value" { raw_text = "[Character.GetGold|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_gold_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_gold_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_gold_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_legitimacy' )]"
+				blockoverride "label" { text = "character_booster_legitimacy" }
+				blockoverride "value" { raw_text = "[Character.GetLegitimacy|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_legitimacy_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_legitimacy_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_legitimacy_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_dread' )]"
+				blockoverride "label" { text = "character_booster_dread" }
+				blockoverride "value" { raw_text = "[Character.GetDread|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_dread_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_dread_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_dread_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_stress' )]"
+				blockoverride "label" { text = "character_booster_stress" }
+				blockoverride "value" { raw_text = "[Character.GetStress|0]" }
+				blockoverride "small" { raw_text = "-[Character.MakeScope.ScriptValue( 'character_booster_stress_small' )|0]" }
+				blockoverride "medium" { raw_text = "-[Character.MakeScope.ScriptValue( 'character_booster_stress_medium' )|0]" }
+				blockoverride "large" { raw_text = "-[Character.MakeScope.ScriptValue( 'character_booster_stress_large' )|0]" }
+			}
+		}
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'character_booster_tab', 'attributes' )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_diplomacy' )]"
+				blockoverride "label" { text = "character_booster_skill_diplomacy" }
+				blockoverride "value" { raw_text = "[Character.GetSkill( 'diplomacy' )]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_martial' )]"
+				blockoverride "label" { text = "character_booster_skill_martial" }
+				blockoverride "value" { raw_text = "[Character.GetSkill( 'martial' )]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_stewardship' )]"
+				blockoverride "label" { text = "character_booster_skill_stewardship" }
+				blockoverride "value" { raw_text = "[Character.GetSkill( 'stewardship' )]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_intrigue' )]"
+				blockoverride "label" { text = "character_booster_skill_intrigue" }
+				blockoverride "value" { raw_text = "[Character.GetSkill( 'intrigue' )]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_learning' )]"
+				blockoverride "label" { text = "character_booster_skill_learning" }
+				blockoverride "value" { raw_text = "[Character.GetSkill( 'learning' )]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_prowess' )]"
+				blockoverride "label" { text = "character_booster_skill_prowess" }
+				blockoverride "value" { raw_text = "[Character.GetSkill( 'prowess' )]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_skill_all' )]"
+				blockoverride "label" { text = "character_booster_skill_all" }
+				blockoverride "value" { raw_text = "[Character.MakeScope.ScriptValue( 'character_booster_all_skills' )|0]" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_attribute_large' )|0]" }
+			}
+		}
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'character_booster_tab', 'lifestyles' )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_diplomacy' )]"
+				blockoverride "label" { text = "character_booster_lifestyle_diplomacy" }
+				blockoverride "value" { text = "character_booster_lifestyle_diplomacy_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_martial' )]"
+				blockoverride "label" { text = "character_booster_lifestyle_martial" }
+				blockoverride "value" { text = "character_booster_lifestyle_martial_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_stewardship' )]"
+				blockoverride "label" { text = "character_booster_lifestyle_stewardship" }
+				blockoverride "value" { text = "character_booster_lifestyle_stewardship_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_intrigue' )]"
+				blockoverride "label" { text = "character_booster_lifestyle_intrigue" }
+				blockoverride "value" { text = "character_booster_lifestyle_intrigue_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_learning' )]"
+				blockoverride "label" { text = "character_booster_lifestyle_learning" }
+				blockoverride "value" { text = "character_booster_lifestyle_learning_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_wanderer' )]"
+				visible = "[GetScriptedGui( 'character_booster_lifestyle_wanderer' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
+				blockoverride "label" { text = "character_booster_lifestyle_wanderer" }
+				blockoverride "value" { text = "character_booster_lifestyle_wanderer_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+			character_booster_row = {
+				datacontext = "[GetScriptedGui( 'character_booster_lifestyle_all' )]"
+				blockoverride "label" { text = "character_booster_lifestyle_all" }
+				blockoverride "value" { text = "character_booster_lifestyle_all_value" }
+				blockoverride "small" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_small' )|0]" }
+				blockoverride "medium" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_medium' )|0]" }
+				blockoverride "large" { raw_text = "+[Character.MakeScope.ScriptValue( 'character_booster_lifestyle_large' )|0]" }
+			}
+		}
+
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'character_booster_tab', 'traits' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 4
+
+			button_standard_small = {
+				size = { 260 32 }
+				onclick = "[GetScriptedGui( 'character_booster_trait_max_all' ).Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
+				enabled = "[GetScriptedGui( 'character_booster_trait_max_all' ).IsValid( GuiScope.SetRoot( Character.MakeScope ).End )]"
+				text = "character_booster_trait_max_all"
+				tooltip = "character_booster_trait_max_all_tt"
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {
+					vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_blademaster' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_blademaster' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_blademaster' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_blademaster' ).GetTraitTrackByKey( 'lifestyle_blademaster' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_hunter' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_hunter_hunter' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_hunter' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_hunter' ).GetTraitTrackByKey( 'hunter' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_hunter' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_hunter_falconer' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_hunter' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_hunter' ).GetTraitTrackByKey( 'falconer' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_mystic' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_mystic' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_mystic' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_mystic' ).GetTraitTrackByKey( 'lifestyle_mystic' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_reveler' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_reveler' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_reveler' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_reveler' ).GetTraitTrackByKey( 'lifestyle_reveler' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_physician' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_physician' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_physician' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_physician' ).GetTraitTrackByKey( 'lifestyle_physician' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_poet' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_poet' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_poet' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_poet' ).GetTraitTrackByKey( 'lifestyle_poet' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'tourney_participant' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_tourney_participant_foot' )]"
+						visible = "[Character.HasTrait( GetTrait( 'tourney_participant' ) )]"
+						datacontext = "[GetTrait( 'tourney_participant' ).GetTraitTrackByKey( 'foot' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'tourney_participant' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_tourney_participant_bow' )]"
+						visible = "[Character.HasTrait( GetTrait( 'tourney_participant' ) )]"
+						datacontext = "[GetTrait( 'tourney_participant' ).GetTraitTrackByKey( 'bow' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'tourney_participant' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_tourney_participant_horse' )]"
+						visible = "[Character.HasTrait( GetTrait( 'tourney_participant' ) )]"
+						datacontext = "[GetTrait( 'tourney_participant' ).GetTraitTrackByKey( 'horse' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'tourney_participant' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_tourney_participant_wit' )]"
+						visible = "[Character.HasTrait( GetTrait( 'tourney_participant' ) )]"
+						datacontext = "[GetTrait( 'tourney_participant' ).GetTraitTrackByKey( 'wit' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_traveler' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_traveler_travel' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_traveler' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_traveler' ).GetTraitTrackByKey( 'travel' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_traveler' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_traveler_danger' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_traveler' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_traveler' ).GetTraitTrackByKey( 'danger' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'scarred' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_scarred' )]"
+						visible = "[Character.HasTrait( GetTrait( 'scarred' ) )]"
+						datacontext = "[GetTrait( 'scarred' ).GetTraitTrackByKey( 'scarred' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'pilgrim' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_pilgrim' )]"
+						visible = "[Character.HasTrait( GetTrait( 'pilgrim' ) )]"
+						datacontext = "[GetTrait( 'pilgrim' ).GetTraitTrackByKey( 'pilgrim' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'devoted' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_devoted_monastic' )]"
+						visible = "[Character.HasTrait( GetTrait( 'devoted' ) )]"
+						datacontext = "[GetTrait( 'devoted' ).GetTraitTrackByKey( 'monastic' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'peasant_leader' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_peasant_leader' )]"
+						visible = "[Character.HasTrait( GetTrait( 'peasant_leader' ) )]"
+						datacontext = "[GetTrait( 'peasant_leader' ).GetTraitTrackByKey( 'peasant_leader' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'gallowsbait' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_gallowsbait_bandit' )]"
+						visible = "[Character.HasTrait( GetTrait( 'gallowsbait' ) )]"
+						datacontext = "[GetTrait( 'gallowsbait' ).GetTraitTrackByKey( 'bandit' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'gallowsbait' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_gallowsbait_trickster' )]"
+						visible = "[Character.HasTrait( GetTrait( 'gallowsbait' ) )]"
+						datacontext = "[GetTrait( 'gallowsbait' ).GetTraitTrackByKey( 'trickster' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'gallowsbait' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_gallowsbait_thief' )]"
+						visible = "[Character.HasTrait( GetTrait( 'gallowsbait' ) )]"
+						datacontext = "[GetTrait( 'gallowsbait' ).GetTraitTrackByKey( 'thief' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'gallowsbait' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_gallowsbait_poacher' )]"
+						visible = "[Character.HasTrait( GetTrait( 'gallowsbait' ) )]"
+						datacontext = "[GetTrait( 'gallowsbait' ).GetTraitTrackByKey( 'poacher' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'gallowsbait' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_gallowsbait_marauder' )]"
+						visible = "[Character.HasTrait( GetTrait( 'gallowsbait' ) )]"
+						datacontext = "[GetTrait( 'gallowsbait' ).GetTraitTrackByKey( 'marauder' )]"
+						blockoverride "label" { text = "character_booster_trait_track" }
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'logistician' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_logistician' )]"
+						visible = "[Character.HasTrait( GetTrait( 'logistician' ) )]"
+						datacontext = "[GetTrait( 'logistician' ).GetTraitTrackByKey( 'logistician' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'military_engineer' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_military_engineer' )]"
+						visible = "[Character.HasTrait( GetTrait( 'military_engineer' ) )]"
+						datacontext = "[GetTrait( 'military_engineer' ).GetTraitTrackByKey( 'military_engineer' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'aggressive_attacker' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_aggressive_attacker' )]"
+						visible = "[Character.HasTrait( GetTrait( 'aggressive_attacker' ) )]"
+						datacontext = "[GetTrait( 'aggressive_attacker' ).GetTraitTrackByKey( 'aggressive_attacker' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'unyielding_defender' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_unyielding_defender' )]"
+						visible = "[Character.HasTrait( GetTrait( 'unyielding_defender' ) )]"
+						datacontext = "[GetTrait( 'unyielding_defender' ).GetTraitTrackByKey( 'unyielding_defender' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'forder' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_forder' )]"
+						visible = "[Character.HasTrait( GetTrait( 'forder' ) )]"
+						datacontext = "[GetTrait( 'forder' ).GetTraitTrackByKey( 'forder' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'flexible_leader' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_flexible_leader' )]"
+						visible = "[Character.HasTrait( GetTrait( 'flexible_leader' ) )]"
+						datacontext = "[GetTrait( 'flexible_leader' ).GetTraitTrackByKey( 'flexible_leader' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'desert_warrior' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_desert_warrior' )]"
+						visible = "[Character.HasTrait( GetTrait( 'desert_warrior' ) )]"
+						datacontext = "[GetTrait( 'desert_warrior' ).GetTraitTrackByKey( 'desert_warrior' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'jungle_stalker' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_jungle_stalker' )]"
+						visible = "[Character.HasTrait( GetTrait( 'jungle_stalker' ) )]"
+						datacontext = "[GetTrait( 'jungle_stalker' ).GetTraitTrackByKey( 'jungle_stalker' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'reaver' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_reaver' )]"
+						visible = "[Character.HasTrait( GetTrait( 'reaver' ) )]"
+						datacontext = "[GetTrait( 'reaver' ).GetTraitTrackByKey( 'reaver' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'reckless' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_reckless' )]"
+						visible = "[Character.HasTrait( GetTrait( 'reckless' ) )]"
+						datacontext = "[GetTrait( 'reckless' ).GetTraitTrackByKey( 'reckless' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'holy_warrior' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_holy_warrior' )]"
+						visible = "[Character.HasTrait( GetTrait( 'holy_warrior' ) )]"
+						datacontext = "[GetTrait( 'holy_warrior' ).GetTraitTrackByKey( 'holy_warrior' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'open_terrain_expert' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_open_terrain_expert' )]"
+						visible = "[Character.HasTrait( GetTrait( 'open_terrain_expert' ) )]"
+						datacontext = "[GetTrait( 'open_terrain_expert' ).GetTraitTrackByKey( 'open_terrain_expert' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'rough_terrain_expert' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_rough_terrain_expert' )]"
+						visible = "[Character.HasTrait( GetTrait( 'rough_terrain_expert' ) )]"
+						datacontext = "[GetTrait( 'rough_terrain_expert' ).GetTraitTrackByKey( 'rough_terrain_expert' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'forest_fighter' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_forest_fighter' )]"
+						visible = "[Character.HasTrait( GetTrait( 'forest_fighter' ) )]"
+						datacontext = "[GetTrait( 'forest_fighter' ).GetTraitTrackByKey( 'forest_fighter' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'cautious_leader' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_cautious_leader' )]"
+						visible = "[Character.HasTrait( GetTrait( 'cautious_leader' ) )]"
+						datacontext = "[GetTrait( 'cautious_leader' ).GetTraitTrackByKey( 'cautious_leader' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'organizer' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_organizer' )]"
+						visible = "[Character.HasTrait( GetTrait( 'organizer' ) )]"
+						datacontext = "[GetTrait( 'organizer' ).GetTraitTrackByKey( 'organizer' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'winter_soldier' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_winter_soldier' )]"
+						visible = "[Character.HasTrait( GetTrait( 'winter_soldier' ) )]"
+						datacontext = "[GetTrait( 'winter_soldier' ).GetTraitTrackByKey( 'winter_soldier' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'charioteer_blue' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_charioteer_blue' )]"
+						visible = "[Character.HasTrait( GetTrait( 'charioteer_blue' ) )]"
+						datacontext = "[GetTrait( 'charioteer_blue' ).GetTraitTrackByKey( 'charioteer_blue' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'charioteer_green' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_charioteer_green' )]"
+						visible = "[Character.HasTrait( GetTrait( 'charioteer_green' ) )]"
+						datacontext = "[GetTrait( 'charioteer_green' ).GetTraitTrackByKey( 'charioteer_green' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'charioteer_white' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_charioteer_white' )]"
+						visible = "[Character.HasTrait( GetTrait( 'charioteer_white' ) )]"
+						datacontext = "[GetTrait( 'charioteer_white' ).GetTraitTrackByKey( 'charioteer_white' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'charioteer_red' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_charioteer_red' )]"
+						visible = "[Character.HasTrait( GetTrait( 'charioteer_red' ) )]"
+						datacontext = "[GetTrait( 'charioteer_red' ).GetTraitTrackByKey( 'charioteer_red' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'governor' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_governor' )]"
+						visible = "[Character.HasTrait( GetTrait( 'governor' ) )]"
+						datacontext = "[GetTrait( 'governor' ).GetTraitTrackByKey( 'governor' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'violet_poet' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_violet_poet' )]"
+						visible = "[Character.HasTrait( GetTrait( 'violet_poet' ) )]"
+						datacontext = "[GetTrait( 'violet_poet' ).GetTraitTrackByKey( 'violet_poet' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'knight_errant' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_knight_errant' )]"
+						visible = "[Character.HasTrait( GetTrait( 'knight_errant' ) )]"
+						datacontext = "[GetTrait( 'knight_errant' ).GetTraitTrackByKey( 'knight_errant' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'the_wake' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_the_wake' )]"
+						visible = "[Character.HasTrait( GetTrait( 'the_wake' ) )]"
+						datacontext = "[GetTrait( 'the_wake' ).GetTraitTrackByKey( 'the_wake' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'confucian_education' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_confucian_education' )]"
+						visible = "[Character.HasTrait( GetTrait( 'confucian_education' ) )]"
+						datacontext = "[GetTrait( 'confucian_education' ).GetTraitTrackByKey( 'confucian_education' )]"
+					}
+					character_booster_trait_row = {
+						datacontext = "[GetTrait( 'lifestyle_scholar' )]"
+						datacontext = "[GetScriptedGui( 'character_booster_trait_lifestyle_scholar' )]"
+						visible = "[Character.HasTrait( GetTrait( 'lifestyle_scholar' ) )]"
+						datacontext = "[GetTrait( 'lifestyle_scholar' ).GetTraitTrackByKey( 'lifestyle_scholar' )]"
+					}
+					}
+				}
+			}
+		}
+		expand = {}
+	}
+}
+
+window = {
+	name = "character_booster_window"
+	parentanchor = center
+	size = { 740 680 }
+	movable = yes
+	allow_outside = yes
+	layer = middle
+	visible = "[GetGlobalVariable( 'character_booster_open' ).IsSet]"
+
+	using = Window_Background
+	using = Window_Decoration
+
+	vbox = {
+		using = Window_Margins
+		spacing = 6
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "header_text" { text = "character_booster_title" }
+			blockoverride "button_close" {
+				onclick = "[GetScriptedGui( 'character_booster_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			}
+		}
+
+		character_booster_body = {
+			visible = "[Not( GetGlobalVariable( 'character_booster_target' ).IsSet )]"
+			datacontext = "[GetPlayer]"
+		}
+		character_booster_body = {
+			visible = "[GetGlobalVariable( 'character_booster_target' ).IsSet]"
+			datacontext = "[GetGlobalVariable( 'character_booster_target' ).Char]"
+		}
+	}
+}
+
+widget = {
+	name = "character_booster_hud"
+	parentanchor = bottom|left
+	position = { 430 -50 }
+	size = { 300 34 }
+	layer = middle
+	visible = "[And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), Not( GetVariableSystem.Exists( 'hide_bottom_left_HUD' ) ) )]"
+
+	button_standard_small = {
+		size = { 110 34 }
+		onclick = "[GetScriptedGui( 'character_booster_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		text = "character_booster_hud_button"
+		tooltip = "character_booster_hud_button_tt"
+	}
+
+	button_standard_small = {
+		position = { 116 0 }
+		size = { 170 34 }
+		visible = "[GetScriptedGui( 'character_booster_collect' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		onclick = "[GetScriptedGui( 'character_booster_collect' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		text = "character_booster_collect_button"
+		tooltip = "character_booster_collect_tt"
+	}
+}

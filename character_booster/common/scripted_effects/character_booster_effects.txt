@@ -1,0 +1,139 @@
+﻿# Turns the clicked button (scope:size) into scope:amount.
+# ROW = prefix of the amounts in common/script_values/character_booster_amounts.txt
+character_booster_amount_effect = {
+	if = {
+		limit = { scope:size = flag:small }
+		save_scope_value_as = { name = amount value = character_booster_$ROW$_small }
+	}
+	else_if = {
+		limit = { scope:size = flag:medium }
+		save_scope_value_as = { name = amount value = character_booster_$ROW$_medium }
+	}
+	else = {
+		save_scope_value_as = { name = amount value = character_booster_$ROW$_large }
+	}
+}
+
+# Scope: character. Fills one trait track. TRACK is empty for traits with a single track.
+character_booster_max_trait_effect = {
+	if = {
+		limit = { has_trait = $TRAIT$ }
+		add_trait_xp = { trait = $TRAIT$ value = 100 }
+	}
+}
+character_booster_max_trait_track_effect = {
+	if = {
+		limit = { has_trait = $TRAIT$ }
+		add_trait_xp = { trait = $TRAIT$ track = $TRACK$ value = 100 }
+	}
+}
+
+# Scope: character. Scars are left alone: more of them lowers health.
+character_booster_max_all_traits_effect = {
+	character_booster_max_trait_effect = { TRAIT = lifestyle_blademaster }
+	character_booster_max_trait_track_effect = { TRAIT = lifestyle_hunter TRACK = hunter }
+	character_booster_max_trait_track_effect = { TRAIT = lifestyle_hunter TRACK = falconer }
+	character_booster_max_trait_effect = { TRAIT = lifestyle_mystic }
+	character_booster_max_trait_effect = { TRAIT = lifestyle_reveler }
+	character_booster_max_trait_effect = { TRAIT = lifestyle_physician }
+	character_booster_max_trait_effect = { TRAIT = lifestyle_poet }
+	character_booster_max_trait_track_effect = { TRAIT = tourney_participant TRACK = foot }
+	character_booster_max_trait_track_effect = { TRAIT = tourney_participant TRACK = bow }
+	character_booster_max_trait_track_effect = { TRAIT = tourney_participant TRACK = horse }
+	character_booster_max_trait_track_effect = { TRAIT = tourney_participant TRACK = wit }
+	character_booster_max_trait_track_effect = { TRAIT = lifestyle_traveler TRACK = travel }
+	character_booster_max_trait_track_effect = { TRAIT = lifestyle_traveler TRACK = danger }
+	character_booster_max_trait_effect = { TRAIT = pilgrim }
+	character_booster_max_trait_track_effect = { TRAIT = devoted TRACK = monastic }
+	character_booster_max_trait_effect = { TRAIT = peasant_leader }
+	character_booster_max_trait_track_effect = { TRAIT = gallowsbait TRACK = bandit }
+	character_booster_max_trait_track_effect = { TRAIT = gallowsbait TRACK = trickster }
+	character_booster_max_trait_track_effect = { TRAIT = gallowsbait TRACK = thief }
+	character_booster_max_trait_track_effect = { TRAIT = gallowsbait TRACK = poacher }
+	character_booster_max_trait_track_effect = { TRAIT = gallowsbait TRACK = marauder }
+	character_booster_max_trait_effect = { TRAIT = logistician }
+	character_booster_max_trait_effect = { TRAIT = military_engineer }
+	character_booster_max_trait_effect = { TRAIT = aggressive_attacker }
+	character_booster_max_trait_effect = { TRAIT = unyielding_defender }
+	character_booster_max_trait_effect = { TRAIT = forder }
+	character_booster_max_trait_effect = { TRAIT = flexible_leader }
+	character_booster_max_trait_effect = { TRAIT = desert_warrior }
+	character_booster_max_trait_effect = { TRAIT = jungle_stalker }
+	character_booster_max_trait_effect = { TRAIT = reaver }
+	character_booster_max_trait_effect = { TRAIT = reckless }
+	character_booster_max_trait_effect = { TRAIT = holy_warrior }
+	character_booster_max_trait_effect = { TRAIT = open_terrain_expert }
+	character_booster_max_trait_effect = { TRAIT = rough_terrain_expert }
+	character_booster_max_trait_effect = { TRAIT = forest_fighter }
+	character_booster_max_trait_effect = { TRAIT = cautious_leader }
+	character_booster_max_trait_effect = { TRAIT = organizer }
+	character_booster_max_trait_effect = { TRAIT = winter_soldier }
+	character_booster_max_trait_effect = { TRAIT = charioteer_blue }
+	character_booster_max_trait_effect = { TRAIT = charioteer_green }
+	character_booster_max_trait_effect = { TRAIT = charioteer_white }
+	character_booster_max_trait_effect = { TRAIT = charioteer_red }
+	character_booster_max_trait_effect = { TRAIT = governor }
+	character_booster_max_trait_effect = { TRAIT = violet_poet }
+	character_booster_max_trait_effect = { TRAIT = knight_errant }
+	character_booster_max_trait_effect = { TRAIT = the_wake }
+	character_booster_max_trait_effect = { TRAIT = confucian_education }
+	character_booster_max_trait_effect = { TRAIT = lifestyle_scholar }
+}
+
+# Scope: the player. TARGET = the character to boost.
+# With no target stored, the window follows the player, including after succession.
+character_booster_select_effect = {
+	if = {
+		limit = { this = $TARGET$ }
+		remove_global_variable = character_booster_target
+	}
+	else = {
+		set_global_variable = { name = character_booster_target value = $TARGET$ }
+	}
+}
+
+character_booster_open_effect = {
+	character_booster_select_effect = { TARGET = $TARGET$ }
+	set_global_variable = { name = character_booster_open value = yes }
+}
+
+# Scope: the player. Same steps as on_accept of vanilla demand_payment_interaction for each
+# payer. Not run_interaction, because that queues one banner per person.
+# Electors for the player's titles are left out so their hooks stay available for votes.
+character_booster_collect_effect = {
+	save_scope_value_as = { name = character_booster_count value = character_booster_collect_count }
+	save_scope_value_as = { name = character_booster_gold value = character_booster_collect_gold }
+	every_hooked_character = {
+		limit = {
+			character_booster_can_pay_in_full_trigger = yes
+			character_booster_my_elector_trigger = no
+		}
+		add_to_list = character_booster_payers
+	}
+	save_scope_as = actor
+	every_in_list = {
+		list = character_booster_payers
+		save_scope_as = recipient
+		scope:actor = { use_hook = scope:recipient }
+		pay_short_term_gold = {
+			target = scope:actor
+			gold = golden_obligation_value_check_current_situation
+		}
+		scope:actor = {
+			stress_and_fulfillment_impact = { generous = medium_stress_impact_gain }
+		}
+		add_clan_unity_interaction_effect = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+			VALUE = minor_unity_loss
+			DESC = clan_unity_demand_payment.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+	send_interface_toast = {
+		title = character_booster_collected
+		left_icon = scope:actor
+		# desc = shows nothing in this kind of toast
+		custom_tooltip = character_booster_collected_desc
+	}
+}

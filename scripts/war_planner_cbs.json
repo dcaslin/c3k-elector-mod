@@ -1,0 +1,506 @@
+{
+	"debug_war": {
+		"use": "skipped",
+		"vanilla": "b2b336b0a419"
+	},
+	"debug_artifact_war": {
+		"use": "skipped",
+		"vanilla": "530015652524"
+	},
+	"independence_faction_war": {
+		"use": "skipped",
+		"vanilla": "098905149ab1"
+	},
+	"liberty_faction_war": {
+		"use": "skipped",
+		"vanilla": "393198c2d142"
+	},
+	"populist_war": {
+		"use": "skipped",
+		"vanilla": "63ce1527d85d"
+	},
+	"claimant_faction_war": {
+		"use": "skipped",
+		"vanilla": "47030c7afcfb"
+	},
+	"depose_war": {
+		"use": "skipped",
+		"vanilla": "e86be469feeb"
+	},
+	"refused_liege_demand_war": {
+		"use": "skipped",
+		"vanilla": "278e61dc0823"
+	},
+	"independence_war": {
+		"use": "skipped",
+		"vanilla": "1db4ca5e8222"
+	},
+	"nation_fracturing_faction_war": {
+		"use": "skipped",
+		"vanilla": "2d81e6078e98"
+	},
+	"nomadic_war": {
+		"use": "skipped",
+		"vanilla": "458d73df6c2e"
+	},
+	"claim_cb": {
+		"use": "sized",
+		"vanilla": "a2477519020d"
+	},
+	"county_conquest_cb": {
+		"use": "sized",
+		"vanilla": "19784bf08bc4"
+	},
+	"duchy_conquest_cb": {
+		"use": "sized",
+		"vanilla": "13034aae069c"
+	},
+	"ducal_conquest_cb": {
+		"use": "sized",
+		"vanilla": "b4a22f21aee4"
+	},
+	"ireland_laudabiliter_conquest_cb": {
+		"use": "sized",
+		"vanilla": "6da091bc0791"
+	},
+	"de_jure_cb": {
+		"use": "sized",
+		"vanilla": "b5f0733c3505"
+	},
+	"individual_county_de_jure_cb": {
+		"use": "sized",
+		"vanilla": "14db62938a41"
+	},
+	"individual_duchy_de_jure_cb": {
+		"use": "sized",
+		"vanilla": "b266880e77e6"
+	},
+	"imperial_reconquest_cb": {
+		"use": "sized",
+		"vanilla": "0bcaa2093a7e"
+	},
+	"dismantle_holy_pretender_cb": {
+		"use": "skipped",
+		"vanilla": "c5cc4a1ed157"
+	},
+	"dismantle_byz_pretender_cb": {
+		"use": "skipped",
+		"vanilla": "bbd1b6e025ce"
+	},
+	"dissolve_empire_war": {
+		"use": "skipped",
+		"vanilla": "bb1d92ce33f3"
+	},
+	"norman_conquest_cb": {
+		"use": "skipped",
+		"vanilla": "5e1fc7aad19b"
+	},
+	"norwegian_invasion_cb": {
+		"use": "skipped",
+		"vanilla": "90273ccd2402"
+	},
+	"sons_of_lothbrok_invasion_cb": {
+		"use": "skipped",
+		"vanilla": "27814d8319b1"
+	},
+	"hungarian_migration_cb": {
+		"use": "skipped",
+		"vanilla": "975f389942da"
+	},
+	"azariqa_rebellion_cb": {
+		"use": "skipped",
+		"vanilla": "f504d30c5c39"
+	},
+	"raiktor_claim_cb": {
+		"use": "skipped",
+		"vanilla": "8fc30eb9b45d"
+	},
+	"raiktor_conquest_cb": {
+		"use": "skipped",
+		"vanilla": "7bb6712dad56"
+	},
+	"fp1_scandi_adventurer_conquest": {
+		"use": "skipped",
+		"vanilla": "5a68216a44d3"
+	},
+	"diarch_vassalisation_cb": {
+		"use": "skipped",
+		"vanilla": "825be92875f1"
+	},
+	"remove_regent_cb": {
+		"use": "skipped",
+		"vanilla": "6c7d152aeaf4"
+	},
+	"invasion_war": {
+		"use": "sized",
+		"vanilla": "2fd3981fa29c"
+	},
+	"clan_invasion_war": {
+		"use": "sized",
+		"vanilla": "d85d54197e46"
+	},
+	"mongol_invasion_war": {
+		"use": "unsized",
+		"vanilla": "49cd8e0a6085"
+	},
+	"mongol_realm_invasion_war": {
+		"use": "unsized",
+		"vanilla": "cada43ca7d46"
+	},
+	"pax_romana_invasion_war": {
+		"use": "sized",
+		"vanilla": "b55e3870772e"
+	},
+	"nomadic_conquest_cb": {
+		"use": "sized",
+		"vanilla": "93921a6cff43"
+	},
+	"nomadic_conquest_duchy_cb": {
+		"use": "sized",
+		"vanilla": "bf11d698bdaf"
+	},
+	"peasant_war": {
+		"use": "skipped",
+		"vanilla": "8a770cbd40a5"
+	},
+	"minor_religious_war": {
+		"use": "sized",
+		"vanilla": "bd2af3afaf32"
+	},
+	"religious_war": {
+		"use": "sized",
+		"vanilla": "1ecfcb31f9df"
+	},
+	"major_religious_war": {
+		"use": "sized",
+		"vanilla": "fef14bb17e7b"
+	},
+	"excommunication_war": {
+		"use": "skipped",
+		"vanilla": "f07030acbf34"
+	},
+	"flowery_war_cb": {
+		"use": "skipped",
+		"vanilla": "5de9f360eb48"
+	},
+	"undirected_great_holy_war": {
+		"use": "skipped",
+		"vanilla": "118074deada7"
+	},
+	"directed_great_holy_war": {
+		"use": "unsized",
+		"vanilla": "434ed2efe58c"
+	},
+	"county_struggle_cb": {
+		"use": "sized",
+		"vanilla": "3823553cbaec"
+	},
+	"tribal_subjugation_cb": {
+		"use": "sized",
+		"vanilla": "c13ba11fc431"
+	},
+	"make_tributary_cb": {
+		"use": "skipped",
+		"vanilla": "3a0838234f32"
+	},
+	"tributary_independence_war": {
+		"use": "skipped",
+		"vanilla": "76a2eb9a2b3c"
+	},
+	"vassalization_cb": {
+		"use": "sized",
+		"vanilla": "d4ae25c76642"
+	},
+	"artifact_war": {
+		"use": "skipped",
+		"vanilla": "7a5734fdb435"
+	},
+	"reclaim_relic_artifact_war": {
+		"use": "skipped",
+		"vanilla": "7a12e3b12da8"
+	},
+	"fp1_varangian_adventurer_conquest": {
+		"use": "unsized",
+		"vanilla": "c148e44d9a6b"
+	},
+	"fp2_border_raid": {
+		"use": "skipped",
+		"vanilla": "dd2ffdb213ab"
+	},
+	"fp2_expel_interloper": {
+		"use": "unsized",
+		"vanilla": "51bb1ceb27b7"
+	},
+	"fp2_mediterranean_conquest_cb": {
+		"use": "sized",
+		"vanilla": "7ccd460be1db"
+	},
+	"fp3_install_loyalist_cb": {
+		"use": "skipped",
+		"vanilla": "3b02a5b432be"
+	},
+	"fp3_turkic_invasion_cb": {
+		"use": "skipped",
+		"vanilla": "d7ab865986c2"
+	},
+	"fp3_seljuk_invasion_cb": {
+		"use": "skipped",
+		"vanilla": "19625702e7d6"
+	},
+	"fp3_free_house_member_cb": {
+		"use": "skipped",
+		"vanilla": "a71f7904ad32"
+	},
+	"fp3_unify_house_cb": {
+		"use": "unsized",
+		"vanilla": "6d3bd5d76721"
+	},
+	"fp3_zanj_rebellion_war": {
+		"use": "skipped",
+		"vanilla": "d2a2cf80fdb8"
+	},
+	"mythical_ancestor_war": {
+		"use": "sized",
+		"vanilla": "6f37e134d2cd"
+	},
+	"legendary_adventure": {
+		"use": "unsized",
+		"vanilla": "07d1f43ca83d"
+	},
+	"leg_demand_fealty_cb": {
+		"use": "sized",
+		"vanilla": "df64cf126b1e"
+	},
+	"expansion_cb": {
+		"use": "sized",
+		"vanilla": "d32a868e4165"
+	},
+	"duchy_expansion_cb": {
+		"use": "sized",
+		"vanilla": "8528790a0b92"
+	},
+	"naval_expansion_cb": {
+		"use": "sized",
+		"vanilla": "f3d27d171c63"
+	},
+	"naval_duchy_expansion_cb": {
+		"use": "sized",
+		"vanilla": "ae8058c5bed5"
+	},
+	"influence_war_cb": {
+		"use": "unsized",
+		"vanilla": "24589cc18272"
+	},
+	"ep3_laamp_adventurer_county_invasion": {
+		"use": "skipped",
+		"vanilla": "42a0b4052a38"
+	},
+	"ep3_laamp_adventurer_duchy_invasion": {
+		"use": "skipped",
+		"vanilla": "fcf971a0317e"
+	},
+	"ep3_laamp_adventurer_kingdom_invasion": {
+		"use": "skipped",
+		"vanilla": "bd3c1e6c05e7"
+	},
+	"ep3_laamp_adventurer_empire_invasion": {
+		"use": "skipped",
+		"vanilla": "9268c3425783"
+	},
+	"ep3_laamp_raid_contract_cb": {
+		"use": "skipped",
+		"vanilla": "0a92d4f1c724"
+	},
+	"crusading_claim_cb": {
+		"use": "skipped",
+		"vanilla": "0291c130c2ce"
+	},
+	"ep3_hasan_assassin_war": {
+		"use": "skipped",
+		"vanilla": "aaaa4552de27"
+	},
+	"imperial_expedition_cb": {
+		"use": "sized",
+		"vanilla": "fb4f98f48578"
+	},
+	"ep3_pillaging_foray": {
+		"use": "skipped",
+		"vanilla": "0be97dbf05c0"
+	},
+	"ep3_roman_empire_border_war": {
+		"use": "unsized",
+		"vanilla": "5e6eb95ed8bf"
+	},
+	"ep3_laamp_apprehend_adventurer_cb": {
+		"use": "skipped",
+		"vanilla": "468d0c70d7ff"
+	},
+	"greek_anarchy_cb": {
+		"use": "sized",
+		"vanilla": "3c45c9a2b726"
+	},
+	"ep3_laamp_peasant_war": {
+		"use": "skipped",
+		"vanilla": "018cf62c75b9"
+	},
+	"admin_barbarian_conquest_cb": {
+		"use": "sized",
+		"vanilla": "751e3980e65e"
+	},
+	"migration_cb": {
+		"use": "unsized",
+		"vanilla": "e979ac860e59"
+	},
+	"mpo_nomad_invasion_cb": {
+		"use": "unsized",
+		"vanilla": "6e6667582b21"
+	},
+	"mpo_nomad_duchy_invasion_cb": {
+		"use": "unsized",
+		"vanilla": "d3ad3829efb8"
+	},
+	"humiliation_cb": {
+		"use": "skipped",
+		"vanilla": "c755491eab4c"
+	},
+	"retaliation_cb": {
+		"use": "skipped",
+		"vanilla": "8baee86b6c91"
+	},
+	"domination_cb": {
+		"use": "unsized",
+		"vanilla": "98029304b2bd"
+	},
+	"de_jure_cb_nomadic": {
+		"use": "unsized",
+		"vanilla": "f1511fee1d7b"
+	},
+	"sovereignty_cb": {
+		"use": "skipped",
+		"vanilla": "e1cf48245e5f"
+	},
+	"mpo_great_war_of_defiance_cb": {
+		"use": "skipped",
+		"vanilla": "9a8ad83e150d"
+	},
+	"mpo_gok_onslaught_cb": {
+		"use": "skipped",
+		"vanilla": "1c46261c7690"
+	},
+	"china_seize_county_cb": {
+		"use": "sized",
+		"vanilla": "129cef4cf2ce"
+	},
+	"china_hegemon_seize_county_cb": {
+		"use": "unsized",
+		"vanilla": "c0870da423ed"
+	},
+	"china_seize_duchy_cb": {
+		"use": "sized",
+		"vanilla": "e33bc05ecdab"
+	},
+	"china_hegemon_seize_duchy_cb": {
+		"use": "unsized",
+		"vanilla": "63d58ff801fc"
+	},
+	"claim_the_mandate_cb": {
+		"use": "unsized",
+		"vanilla": "a76c5050b28c"
+	},
+	"chinese_consolidation_cb": {
+		"use": "unsized",
+		"vanilla": "8595cf77bcac"
+	},
+	"chinese_reunification_cb": {
+		"use": "sized",
+		"vanilla": "f361ba1eed33"
+	},
+	"silk_road_vassalization_cb": {
+		"use": "sized",
+		"vanilla": "7b6fe63e7b9f"
+	},
+	"grand_campaign_kingdom_invasion_cb": {
+		"use": "unsized",
+		"vanilla": "960487440318"
+	},
+	"replace_ceremonial_regent_faction_war": {
+		"use": "skipped",
+		"vanilla": "c0b4b055ff3f"
+	},
+	"restore_ceremonial_liege_faction_war": {
+		"use": "skipped",
+		"vanilla": "0137d5ba2928"
+	},
+	"ceremonial_claimant_faction_war": {
+		"use": "skipped",
+		"vanilla": "ae8f47127164"
+	},
+	"imperial_policy_faction_war": {
+		"use": "skipped",
+		"vanilla": "87c8f4959e51"
+	},
+	"japan_install_bloc_member_cb": {
+		"use": "skipped",
+		"vanilla": "8ed9d52bc948"
+	},
+	"japan_soryo_conquest_county_landless_cb": {
+		"use": "skipped",
+		"vanilla": "6accdd4af440"
+	},
+	"japan_soryo_conquest_county_cb": {
+		"use": "unsized",
+		"vanilla": "bedc5f905bcc"
+	},
+	"japan_demand_administrative_cb": {
+		"use": "unsized",
+		"vanilla": "5980ddede630"
+	},
+	"japan_imperial_expansion_cb": {
+		"use": "unsized",
+		"vanilla": "e00d2002401c"
+	},
+	"japan_imperial_reconquest_cb": {
+		"use": "sized",
+		"vanilla": "256d38e41bf9"
+	},
+	"japan_refused_ritsuryo_cb": {
+		"use": "skipped",
+		"vanilla": "1702d7e04ee1"
+	},
+	"eradicate_house_cb": {
+		"use": "skipped",
+		"vanilla": "72dd6a17dce9"
+	},
+	"japan_establish_soryo_administration_cb": {
+		"use": "skipped",
+		"vanilla": "d313a0b75916"
+	},
+	"japan_bloc_war_cb": {
+		"use": "skipped",
+		"vanilla": "66d1c0519573"
+	},
+	"pam_humiliation_cb": {
+		"use": "skipped",
+		"vanilla": "46cfb3942d62"
+	},
+	"pam_challenge_hof_cb": {
+		"use": "skipped",
+		"vanilla": "b6ce3b3ae001"
+	},
+	"pam_antiking_cb": {
+		"use": "skipped",
+		"vanilla": "54e12b714537"
+	},
+	"pam_investiture_conflict_cb": {
+		"use": "skipped",
+		"vanilla": "5937378a948b"
+	},
+	"mandala_plunder_cb": {
+		"use": "skipped",
+		"vanilla": "07618bf11c9f"
+	},
+	"mandala_raze_capital_structure_cb": {
+		"use": "skipped",
+		"vanilla": "845cfe2f870d"
+	}
+}

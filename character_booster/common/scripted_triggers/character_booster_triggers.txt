@@ -1,0 +1,25 @@
+﻿# Scope: a character the player has a hook on. Root: the player.
+# True if Demand Payment is possible and they hold everything it can ask for.
+# golden_obligation_value needs the scopes the interaction would have: scope:actor adds the
+# 50% for strong hooks, scope:recipient the extra that rich landless characters pay. The
+# vanilla alert sets neither, so its numbers can be too low.
+# Cheap checks come first because the HUD button reads this while it is on screen.
+character_booster_can_pay_in_full_trigger = {
+	root = {
+		has_usable_hook = prev
+		save_temporary_scope_as = actor
+	}
+	save_temporary_scope_as = recipient
+	gold >= golden_obligation_value
+	root = {
+		is_character_interaction_valid = {
+			recipient = prev
+			interaction = demand_payment_interaction
+		}
+	}
+}
+
+# Scope: character. Votes in an election for one of the player's titles.
+character_booster_my_elector_trigger = {
+	any_election_title = { holder = root }
+}

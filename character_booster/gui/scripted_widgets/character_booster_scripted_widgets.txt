@@ -1,0 +1,2 @@
+﻿gui/character_booster_window.gui = character_booster_window
+gui/character_booster_window.gui = character_booster_hud

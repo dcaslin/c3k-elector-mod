@@ -1,0 +1,148 @@
+﻿# War Planner triggers. scope:elector_status_wp_me = the player, scope:elector_status_wp_def = the defender.
+
+# Scope: landed title. Held by the defender or anyone below them.
+elector_status_wp_in_defender_realm_trigger = {
+	holder ?= {
+		OR = {
+			this = scope:elector_status_wp_def
+			target_is_liege_or_above = scope:elector_status_wp_def
+		}
+	}
+}
+
+# Scope: character (claimant). Can several claims go into one declaration?
+# Mirrors mutually_exclusive_titles in vanilla claim_cb.
+elector_status_wp_can_combine_claims_trigger = {
+	trigger_if = {
+		limit = { this = scope:elector_status_wp_me }
+		culture = { has_innovation = innovation_chronicle_writing }
+	}
+	trigger_else = {
+		scope:elector_status_wp_me.culture = { has_innovation = innovation_divine_right }
+	}
+}
+
+# Scope: landed title. Requires scope:elector_status_wp_claimant.
+# False if winning this title lifts the claimant to the player's own tier: they then
+# leave (or never join) the player's realm, so the war gains nothing.
+elector_status_wp_claimant_stays_trigger = {
+	OR = {
+		scope:elector_status_wp_claimant = scope:elector_status_wp_me
+		AND = {
+			tier < scope:elector_status_wp_me.highest_held_title_tier
+			scope:elector_status_wp_claimant.highest_held_title_tier < scope:elector_status_wp_me.highest_held_title_tier
+		}
+	}
+}
+
+# Scope: character. Could the player plausibly be offered a war against them?
+elector_status_wp_possible_target_trigger = {
+	NOR = {
+		this = scope:elector_status_wp_me
+		target_is_liege_or_above = scope:elector_status_wp_me
+	}
+	OR = {
+		has_variable_list = elector_status_wp_claimants
+		scope:elector_status_wp_me = { has_any_cb_on = prev }
+	}
+}
+
+# Is this group of wars selected in the window's filter?
+elector_status_wp_group_shown_trigger = {
+	OR = {
+		global_var:elector_status_wp_group = flag:all
+		global_var:elector_status_wp_group = flag:$GROUP$
+	}
+}
+
+# Scope: character. False only when rulers under truce are filtered out.
+elector_status_wp_truce_shown_trigger = {
+	trigger_if = {
+		limit = { has_global_variable = elector_status_wp_hide_truces }
+		scope:elector_status_wp_me = { NOT = { has_truce = prev } }
+	}
+}
+
+### Recruits: people outside the player's court whose claims would be usable once they join ###
+
+# Scope: character. Someone the player could still bring into their court. Rulers can't join one.
+elector_status_wp_outside_claimant_trigger = {
+	is_claimant = yes
+	is_ruler = no
+	is_incapable = no
+	NOT = { is_courtier_of = scope:elector_status_wp_me }
+	OR = {
+		is_imprisoned = no
+		is_imprisoned_by = scope:elector_status_wp_me
+	}
+}
+
+# Scope: character. Would say yes to an invite, or is a guest the player can recruit.
+elector_status_wp_would_join_trigger = {
+	is_imprisoned = no
+	scope:elector_status_wp_me = {
+		OR = {
+			is_character_interaction_potentially_accepted = {
+				recipient = prev
+				interaction = invite_to_court_interaction
+			}
+			is_character_interaction_potentially_accepted = {
+				recipient = prev
+				interaction = recruit_guest_interaction
+			}
+		}
+	}
+}
+
+elector_status_wp_can_abduct_trigger = {
+	is_imprisoned = no
+	scope:elector_status_wp_me = {
+		is_character_interaction_valid = {
+			recipient = prev
+			interaction = start_abduct
+		}
+	}
+}
+
+# Is this kind of recruit selected in the window's filter?
+elector_status_wp_route_shown_trigger = {
+	OR = {
+		global_var:elector_status_wp_route = flag:all
+		global_var:elector_status_wp_route = flag:$ROUTE$
+	}
+}
+
+# Scope: a claimed title. Could the player press it if the claimant were in their court?
+# can_declare_war accepts claimants from anywhere and gets this exactly right, but only
+# against rulers the player already has some claim war on (measured, see AGENTS.md).
+elector_status_wp_recruit_claim_trigger = {
+	any_in_de_jure_hierarchy = {
+		tier = tier_county
+		elector_status_wp_in_defender_realm_trigger = yes
+	}
+	trigger_if = {
+		limit = {
+			scope:elector_status_wp_claimant = { is_imprisoned = no }
+			scope:elector_status_wp_me = {
+				has_cb_on = {
+					target = scope:elector_status_wp_def
+					cb = claim_cb
+				}
+			}
+		}
+		elector_status_wp_claim_declarable_trigger = yes
+	}
+}
+
+# Scope: a claimed title.
+elector_status_wp_claim_declarable_trigger = {
+	save_temporary_scope_as = elector_status_wp_claimed
+	scope:elector_status_wp_me = {
+		can_declare_war = {
+			defender = scope:elector_status_wp_def
+			casus_belli = claim_cb
+			target_titles = { scope:elector_status_wp_claimed }
+			claimant = scope:elector_status_wp_claimant
+		}
+	}
+}

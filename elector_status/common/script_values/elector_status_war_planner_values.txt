@@ -1,0 +1,35 @@
+﻿# War Planner county counts.
+#
+# scope:elector_status_wp_def = the ruler war would be declared on. A county counts only if that
+# ruler or someone below them holds it, so land held by third parties, by the player,
+# or by the player's vassals is never included.
+
+# Scope: landed title. De jure counties of this title inside the defender's realm.
+# Every sized title-targeting CB hands over exactly this land (measured in game, see AGENTS.md).
+elector_status_wp_title_gain_value = {
+	value = 0
+	every_in_de_jure_hierarchy = {
+		continue = { tier > tier_county }
+		limit = {
+			tier = tier_county
+			elector_status_wp_in_defender_realm_trigger = yes
+		}
+		add = 1
+	}
+}
+
+# Scope: character. Counties held by this ruler and everyone below them.
+elector_status_wp_realm_value = {
+	value = 0
+	every_sub_realm_county = { add = 1 }
+}
+
+# Scope: a claimed title. The most it can add to a claim war. The holder's other land only
+# comes along when they lose every title of their highest rank, so only those titles add it.
+elector_status_wp_claim_bound_value = {
+	value = elector_status_wp_title_gain_value
+	if = {
+		limit = { tier = holder.highest_held_title_tier }
+		add = holder.elector_status_wp_realm_value
+	}
+}

@@ -1,0 +1,399 @@
+﻿# War Planner window. Added through gui/scripted_widgets, so no vanilla file is touched.
+# Visible while global variable elector_status_wp_open is set. Rows are the flags in
+# elector_status_wp_rows; each flag's name plus _<field> is the variable holding that field.
+window = {
+	name = "elector_status_war_planner_window"
+	parentanchor = center
+	size = { 1000 800 }
+	movable = yes
+	allow_outside = yes
+	layer = middle
+	visible = "[GetGlobalVariable( 'elector_status_wp_open' ).IsSet]"
+
+	using = Window_Background
+	using = Window_Decoration
+
+	vbox = {
+		using = Window_Margins
+		spacing = 6
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "header_text" {
+				text = "elector_status_wp_title"
+			}
+			blockoverride "button_close" {
+				onclick = "[GetScriptedGui( 'elector_status_wp_close_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			}
+		}
+
+		# What to list
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+			button_standard = {
+				size = { 220 34 }
+				onclick = "[GetScriptedGui( 'elector_status_wp_wars_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				down = "[Not( GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet )]"
+				text = "elector_status_wp_tab_wars"
+			}
+			button_standard = {
+				size = { 220 34 }
+				onclick = "[GetScriptedGui( 'elector_status_wp_recruits_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				down = "[GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet]"
+				text = "elector_status_wp_tab_recruits"
+				tooltip = "elector_status_wp_tab_recruits_tt"
+			}
+			expand = {}
+		}
+
+		# One-realm summary
+		hbox = {
+			visible = "[GetGlobalVariable( 'elector_status_wp_target' ).IsSet]"
+			datacontext = "[GetGlobalVariable( 'elector_status_wp_target' ).Char]"
+			layoutpolicy_horizontal = expanding
+			spacing = 10
+
+			coa_realm_tiny_crown = {}
+			text_multi = {
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				max_width = 700
+				text = "elector_status_wp_target_summary"
+			}
+			button_standard_small = {
+				size = { 150 30 }
+				onclick = "[GetScriptedGui( 'elector_status_wp_world_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				text = "elector_status_wp_button_world"
+			}
+		}
+		text_multi = {
+			visible = "[Not( GetGlobalVariable( 'elector_status_wp_target' ).IsSet )]"
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			max_width = 920
+			text = "elector_status_wp_world_summary"
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+
+			hbox = {
+				visible = "[GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet]"
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				text_single = { text = "elector_status_wp_filter_group" }
+				button_standard_small = {
+					size = { 100 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_route_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'route', MakeScopeFlag( 'all' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_route' ).GetFlagKey, 'all' )]"
+					text = "elector_status_wp_route_all"
+				}
+				button_standard_small = {
+					size = { 130 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_route_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'route', MakeScopeFlag( 'join' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_route' ).GetFlagKey, 'join' )]"
+					text = "elector_status_wp_route_join"
+				}
+				button_standard_small = {
+					size = { 130 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_route_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'route', MakeScopeFlag( 'abduct' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_route' ).GetFlagKey, 'abduct' )]"
+					text = "elector_status_wp_route_abduct"
+				}
+				button_standard_small = {
+					size = { 130 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_route_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'route', MakeScopeFlag( 'prisoner' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_route' ).GetFlagKey, 'prisoner' )]"
+					text = "elector_status_wp_route_prisoner"
+				}
+				expand = {}
+			}
+			hbox = {
+				visible = "[Not( GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet )]"
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				text_single = { text = "elector_status_wp_filter_group" }
+				button_standard_small = {
+					size = { 60 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'all' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'all' )]"
+					text = "elector_status_wp_group_all"
+				}
+				button_standard_small = {
+					size = { 100 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'my_claims' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'my_claims' )]"
+					text = "elector_status_wp_group_my_claims"
+				}
+				button_standard_small = {
+					size = { 100 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'claimants' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'claimants' )]"
+					text = "elector_status_wp_group_claimants"
+				}
+				button_standard_small = {
+					size = { 100 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'holy' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'holy' )]"
+					text = "elector_status_wp_group_holy"
+				}
+				button_standard_small = {
+					size = { 90 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'dejure' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'dejure' )]"
+					text = "elector_status_wp_group_dejure"
+				}
+				button_standard_small = {
+					size = { 110 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'conquest' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'conquest' )]"
+					text = "elector_status_wp_group_conquest"
+				}
+				button_standard_small = {
+					size = { 120 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_group_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'group', MakeScopeFlag( 'realm' ) ).End )]"
+					down = "[EqualTo_string( GetGlobalVariable( 'elector_status_wp_group' ).GetFlagKey, 'realm' )]"
+					text = "elector_status_wp_group_realm"
+				}
+				expand = {}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				text_single = { text = "elector_status_wp_filter_min" }
+				button_standard_small = {
+					size = { 46 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_min_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'min', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetGlobalVariable( 'elector_status_wp_min' ).GetValue, '(CFixedPoint)1' )]"
+					text = "elector_status_wp_min_1"
+				}
+				button_standard_small = {
+					size = { 46 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_min_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'min', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetGlobalVariable( 'elector_status_wp_min' ).GetValue, '(CFixedPoint)2' )]"
+					text = "elector_status_wp_min_2"
+				}
+				button_standard_small = {
+					size = { 46 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_min_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'min', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetGlobalVariable( 'elector_status_wp_min' ).GetValue, '(CFixedPoint)5' )]"
+					text = "elector_status_wp_min_5"
+				}
+				button_standard_small = {
+					size = { 46 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_min_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'min', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetGlobalVariable( 'elector_status_wp_min' ).GetValue, '(CFixedPoint)10' )]"
+					text = "elector_status_wp_min_10"
+				}
+				button_standard_small = {
+					size = { 46 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_min_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'min', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetGlobalVariable( 'elector_status_wp_min' ).GetValue, '(CFixedPoint)20' )]"
+					text = "elector_status_wp_min_20"
+				}
+				button_standard_small = {
+					size = { 46 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_min_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'min', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetGlobalVariable( 'elector_status_wp_min' ).GetValue, '(CFixedPoint)50' )]"
+					text = "elector_status_wp_min_50"
+				}
+				button_standard_small = {
+					size = { 170 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_truces_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[GetGlobalVariable( 'elector_status_wp_hide_truces' ).IsSet]"
+					visible = "[Not( GetGlobalVariable( 'elector_status_wp_target' ).IsSet )]"
+					tooltip = "elector_status_wp_filter_truces_tt"
+					text = "elector_status_wp_filter_truces"
+				}
+				expand = {}
+				button_standard_small = {
+					size = { 110 30 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_refresh_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "elector_status_wp_button_refresh_tt"
+					text = "elector_status_wp_button_refresh"
+				}
+			}
+		}
+
+		text_single = {
+			visible = "[IsDataModelEmpty( GetGlobalList( 'elector_status_wp_rows' ) )]"
+			text = "elector_status_wp_none"
+		}
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					datamodel = "[GetGlobalList( 'elector_status_wp_rows' )]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+
+					item = {
+						elector_status_war_planner_row = {}
+					}
+				}
+			}
+		}
+	}
+}
+
+types ElectorStatusWarPlanner {
+	type elector_status_war_planner_row = widget {
+		size = { 890 92 }
+		datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_def' ) ).Char]"
+		datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_title' ) ).Title]"
+
+		background = {
+			using = Background_Area
+		}
+
+		hbox = {
+			margin = { 8 2 }
+			spacing = 10
+
+			text_single = {
+				name = "gain"
+				minimumsize = { 74 0 }
+				align = center
+				text = "elector_status_wp_row_gain"
+				tooltip = "elector_status_wp_row_gain_tt"
+				using = Font_Size_Big
+			}
+
+			portrait_head_small = {}
+
+			vbox = {
+				minimumsize = { 270 0 }
+				maximumsize = { 270 -1 }
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 265
+					text = "elector_status_wp_row_realm"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 265
+					text = "elector_status_wp_row_ruler"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 265
+					text = "elector_status_wp_row_share"
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				text_single = {
+					visible = "[Not( GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 270
+					text = "elector_status_wp_row_cb"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					max_width = 270
+					text = "elector_status_wp_row_title"
+				}
+				text_single = {
+					datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_claimant' ) ).Char]"
+					visible = "[Not( Character.IsLocalPlayer )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 270
+					text = "elector_status_wp_row_claimant"
+				}
+				text_single = {
+					datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_claimant' ) ).Char]"
+					visible = "[GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet]"
+					layoutpolicy_horizontal = expanding
+					max_width = 270
+					text = "elector_status_wp_row_route"
+				}
+				text_single = {
+					visible = "[GetPlayer.HasTruce( Character.Self )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 270
+					text = "elector_status_wp_row_truce"
+					tooltip = "elector_status_wp_row_truce_tt"
+				}
+			}
+
+			vbox = {
+				spacing = 4
+				button_standard_small = {
+					datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_claimant' ) ).Char]"
+					visible = "[EqualTo_string( GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_route' ) ).GetFlagKey, 'join' )]"
+					size = { 130 32 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_join_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'elector_status_wp_join_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					text = "elector_status_wp_button_join"
+					tooltip = "elector_status_wp_button_join_tt"
+				}
+				button_standard_small = {
+					datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_claimant' ) ).Char]"
+					visible = "[EqualTo_string( GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_route' ) ).GetFlagKey, 'guest' )]"
+					size = { 130 32 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_guest_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'elector_status_wp_guest_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					text = "elector_status_wp_button_guest"
+					tooltip = "elector_status_wp_button_guest_tt"
+				}
+				button_standard_small = {
+					datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_claimant' ) ).Char]"
+					visible = "[EqualTo_string( GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_route' ) ).GetFlagKey, 'prisoner' )]"
+					size = { 130 32 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_prisoner_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'elector_status_wp_prisoner_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					text = "elector_status_wp_button_prisoner"
+					tooltip = "elector_status_wp_button_prisoner_tt"
+				}
+				button_standard_small = {
+					datacontext = "[GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_claimant' ) ).Char]"
+					visible = "[EqualTo_string( GetGlobalVariable( Concatenate( Scope.GetFlagKey, '_route' ) ).GetFlagKey, 'abduct' )]"
+					size = { 130 32 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_abduct_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'elector_status_wp_abduct_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'recruit', Character.MakeScope ).End )]"
+					text = "elector_status_wp_button_abduct"
+					tooltip = "elector_status_wp_button_abduct_tt"
+				}
+				button_standard_small = {
+					visible = "[Not( GetGlobalVariable( 'elector_status_wp_recruits' ).IsSet )]"
+					size = { 130 32 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_declare_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'planner_ruler', Character.MakeScope ).End )]"
+					enabled = "[GetScriptedGui( 'elector_status_wp_declare_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'planner_ruler', Character.MakeScope ).End )]"
+					text = "elector_status_wp_button_declare"
+					tooltip = "elector_status_wp_button_declare_tt"
+				}
+				button_standard_small = {
+					visible = "[Not( GetGlobalVariable( 'elector_status_wp_target' ).IsSet )]"
+					size = { 130 32 }
+					onclick = "[GetScriptedGui( 'elector_status_wp_ruler_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'planner_ruler', Character.MakeScope ).End )]"
+					text = "elector_status_wp_button_options"
+					tooltip = "elector_status_wp_button_options_tt"
+				}
+			}
+		}
+	}
+}
+
+# Invisible button that listens for the B key. "_b" is one of the spare key names in
+# vanilla gui/shortcuts.shortcuts, so no shortcut file is overridden.
+widget = {
+	name = "elector_status_war_planner_hotkey"
+	parentanchor = bottom|left
+	size = { 1 1 }
+	layer = middle
+	visible = "[And( Not( IsPauseMenuShown ), IsDefaultGUIMode )]"
+
+	button = {
+		size = { 1 1 }
+		alpha = 0
+		shortcut = "_b"
+		onclick = "[GetScriptedGui( 'elector_status_wp_toggle_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+	}
+}
