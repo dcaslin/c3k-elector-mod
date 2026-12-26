@@ -1,0 +1,70 @@
+﻿# Numbers shown in the window that the UI can't read directly. Scope: character.
+character_booster_diplomacy_xp = { value = diplomacy_lifestyle_xp }
+character_booster_diplomacy_points = { value = diplomacy_lifestyle_perk_points }
+character_booster_martial_xp = { value = martial_lifestyle_xp }
+character_booster_martial_points = { value = martial_lifestyle_perk_points }
+character_booster_stewardship_xp = { value = stewardship_lifestyle_xp }
+character_booster_stewardship_points = { value = stewardship_lifestyle_perk_points }
+character_booster_intrigue_xp = { value = intrigue_lifestyle_xp }
+character_booster_intrigue_points = { value = intrigue_lifestyle_perk_points }
+character_booster_learning_xp = { value = learning_lifestyle_xp }
+character_booster_learning_points = { value = learning_lifestyle_perk_points }
+character_booster_wanderer_xp = { value = wanderer_lifestyle_xp }
+character_booster_wanderer_points = { value = wanderer_lifestyle_perk_points }
+
+character_booster_all_points = {
+	value = 0
+	add = diplomacy_lifestyle_perk_points
+	add = martial_lifestyle_perk_points
+	add = stewardship_lifestyle_perk_points
+	add = intrigue_lifestyle_perk_points
+	add = learning_lifestyle_perk_points
+	add = wanderer_lifestyle_perk_points
+}
+
+character_booster_all_skills = {
+	value = 0
+	add = diplomacy
+	add = martial
+	add = stewardship
+	add = intrigue
+	add = learning
+	add = prowess
+}
+
+# Demand Payment button. Scope: the player.
+character_booster_collect_count = {
+	value = 0
+	every_hooked_character = {
+		limit = {
+			character_booster_can_pay_in_full_trigger = yes
+			character_booster_my_elector_trigger = no
+		}
+		add = 1
+	}
+}
+
+character_booster_collect_gold = {
+	value = 0
+	every_hooked_character = {
+		limit = {
+			character_booster_can_pay_in_full_trigger = yes
+			character_booster_my_elector_trigger = no
+		}
+		# Scopes saved inside limit are gone here, so save them again for the real amount.
+		root = { save_temporary_scope_as = actor }
+		save_temporary_scope_as = recipient
+		add = golden_obligation_value
+	}
+}
+
+character_booster_collect_electors = {
+	value = 0
+	every_hooked_character = {
+		limit = {
+			character_booster_can_pay_in_full_trigger = yes
+			character_booster_my_elector_trigger = yes
+		}
+		add = 1
+	}
+}

@@ -1,0 +1,402 @@
+﻿# Which titles each CB may target. Scope: landed title.
+# Requires scope:elector_status_wp_me (attacker) and scope:elector_status_wp_def (defender).
+#
+# These mirror target_titles, target_title_tier and valid_to_start in vanilla
+# common/casus_belli_types, minus the AI-only conditions. They are needed because
+# can_declare_war does NOT check them: it happily accepts a county CB aimed at a
+# kingdom. validate.py fails if a patch changes one of these CBs, so re-check it here then.
+
+# Touches the player's realm by land.
+elector_status_wp_borders_me_trigger = {
+	any_in_de_jure_hierarchy = {
+		continue = { tier > tier_county }
+		tier = tier_county
+		elector_status_wp_in_defender_realm_trigger = yes
+		any_neighboring_county = {
+			holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+		}
+	}
+}
+
+# Touches the player's realm by land or across water.
+elector_status_wp_borders_me_or_water_trigger = {
+	any_in_de_jure_hierarchy = {
+		continue = { tier > tier_county }
+		tier = tier_county
+		elector_status_wp_in_defender_realm_trigger = yes
+		any_title_to_title_neighboring_and_across_water_county = {
+			holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+		}
+	}
+}
+
+elector_status_wp_holy_war_struggle_trigger = {
+	save_temporary_scope_as = target
+	scope:elector_status_wp_me = { save_temporary_scope_as = attacker }
+	scope:elector_status_wp_def = { save_temporary_scope_as = defender }
+	trigger_if = {
+		limit = {
+			scope:attacker = {
+				any_character_struggle = {
+					involvement = involved
+					is_struggle_type = iberian_struggle
+				}
+			}
+			scope:defender = {
+				any_character_struggle = {
+					involvement = involved
+					is_struggle_type = iberian_struggle
+				}
+			}
+		}
+		are_holy_wars_disabled_in_struggle_phase_trigger = yes
+	}
+	are_holy_wars_disabled_by_struggle_conciliation_trigger = no
+}
+
+elector_status_wp_major_religious_war_title_trigger = {
+	tier = tier_kingdom
+	is_landless_type_title = no
+	elector_status_wp_holy_war_struggle_trigger = yes
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_religious_war_title_trigger = {
+	tier = tier_duchy
+	is_landless_type_title = no
+	elector_status_wp_holy_war_struggle_trigger = yes
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_minor_religious_war_title_trigger = {
+	tier = tier_county
+	is_landless_type_title = no
+	elector_status_wp_holy_war_struggle_trigger = yes
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_individual_duchy_de_jure_cb_title_trigger = {
+	tier = tier_duchy
+	any_this_title_or_de_jure_above = {
+		holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+	}
+}
+
+elector_status_wp_individual_county_de_jure_cb_title_trigger = {
+	tier = tier_county
+	any_this_title_or_de_jure_above = {
+		holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+	}
+}
+
+elector_status_wp_imperial_reconquest_cb_title_trigger = {
+	tier = tier_duchy
+	any_in_de_jure_hierarchy = {
+		tier = tier_county
+		title_province = { geographical_region = custom_roman_full_borders }
+	}
+}
+
+elector_status_wp_japan_imperial_reconquest_cb_title_trigger = {
+	tier = tier_duchy
+	empire = title:e_japan
+}
+
+elector_status_wp_invasion_war_title_trigger = {
+	tier = tier_kingdom
+	any_in_de_jure_hierarchy = {
+		tier = tier_county
+		neighboring_county_or_viking_conquest_trigger = { CHARACTER = scope:elector_status_wp_me }
+	}
+}
+
+elector_status_wp_clan_invasion_war_title_trigger = {
+	tier = tier_kingdom
+}
+
+elector_status_wp_pax_romana_invasion_war_title_trigger = {
+	tier = tier_empire
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_mythical_ancestor_war_title_trigger = {
+	save_temporary_scope_as = elector_status_wp_checked
+	scope:elector_status_wp_me = {
+		OR = {
+			is_target_in_variable_list = {
+				name = legendary_claims
+				target = scope:elector_status_wp_checked
+			}
+			any_claim = {
+				save_temporary_scope_as = elector_status_wp_legend_claim
+				scope:elector_status_wp_me = {
+					is_target_in_variable_list = {
+						name = legendary_claims
+						target = scope:elector_status_wp_legend_claim
+					}
+				}
+				scope:elector_status_wp_checked = { is_de_jure_liege_or_above_target = scope:elector_status_wp_legend_claim }
+			}
+		}
+	}
+}
+
+elector_status_wp_chinese_reunification_cb_title_trigger = {
+	tier = tier_kingdom
+	hegemony ?= title:h_china
+	any_title_to_title_neighboring_and_across_water_kingdom = {
+		percent >= 0.6
+		hegemony ?= title:h_china
+	}
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_duchy_conquest_cb_title_trigger = {
+	tier = tier_duchy
+	is_landless_type_title = no
+	any_in_de_jure_hierarchy = {
+		tier = tier_county
+		neighboring_county_or_viking_conquest_trigger = { CHARACTER = scope:elector_status_wp_me }
+	}
+}
+
+elector_status_wp_ducal_conquest_cb_title_trigger = {
+	tier = tier_county
+	is_landless_type_title = no
+	duchy = {
+		is_title_created = no
+		any_de_jure_county = {
+			holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+		}
+	}
+	elector_status_wp_borders_me_trigger = yes
+}
+
+elector_status_wp_ireland_laudabiliter_conquest_cb_title_trigger = {
+	tier = tier_county
+	is_landless_type_title = no
+	scope:elector_status_wp_me.house ?= { has_house_modifier = ireland_laudabiliter_modifier }
+	title_province = { geographical_region = custom_roman_hibernia }
+}
+
+elector_status_wp_county_conquest_cb_title_trigger = {
+	tier = tier_county
+	is_landless_type_title = no
+	neighboring_county_or_viking_conquest_trigger = { CHARACTER = scope:elector_status_wp_me }
+}
+
+elector_status_wp_nomadic_conquest_duchy_cb_title_trigger = {
+	tier = tier_duchy
+	elector_status_wp_borders_me_trigger = yes
+}
+
+elector_status_wp_nomadic_conquest_cb_title_trigger = {
+	tier = tier_county
+	elector_status_wp_borders_me_trigger = yes
+}
+
+elector_status_wp_fp2_mediterranean_conquest_cb_title_trigger = {
+	tier = tier_county
+	is_coastal_county = yes
+	title_province = { geographical_region = dlc_fp2_mediterranean_shoreline }
+}
+
+elector_status_wp_county_struggle_cb_title_trigger = {
+	tier = tier_county
+	is_landless_type_title = no
+	valid_struggle_cb_target_trigger = { CHARACTER = scope:elector_status_wp_me }
+}
+
+elector_status_wp_duchy_expansion_cb_title_trigger = {
+	tier = tier_duchy
+	is_landless_type_title = no
+	elector_status_wp_borders_me_trigger = yes
+}
+
+elector_status_wp_naval_duchy_expansion_cb_title_trigger = {
+	tier = tier_duchy
+	any_in_de_jure_hierarchy = {
+		tier = tier_county
+		is_coastal_county = yes
+		NOT = {
+			any_neighboring_county = {
+				holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+			}
+		}
+	}
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_expansion_cb_title_trigger = {
+	tier = tier_county
+	is_landless_type_title = no
+	trigger_if = {
+		limit = {
+			scope:elector_status_wp_me = {
+				NOT = { government_has_mechanic = administrative }
+				house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
+			}
+		}
+		title_province = { geographical_region = black_sea_coast_region }
+	}
+	elector_status_wp_borders_me_trigger = yes
+}
+
+elector_status_wp_naval_expansion_cb_title_trigger = {
+	tier = tier_county
+	is_coastal_county = yes
+	NOT = { elector_status_wp_borders_me_trigger = yes }
+	trigger_if = {
+		limit = {
+			scope:elector_status_wp_me = {
+				NOT = { government_has_mechanic = administrative }
+				house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
+			}
+		}
+		title_province = { geographical_region = black_sea_coast_region }
+	}
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_greek_anarchy_cb_title_trigger = {
+	tier = tier_duchy
+	OR = {
+		empire = title:e_byzantium
+		empire = title:e_latin_empire
+	}
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_admin_barbarian_conquest_cb_title_trigger = {
+	tier = tier_duchy
+	any_in_de_jure_hierarchy = {
+		tier = tier_county
+		OR = {
+			is_coastal_county = yes
+			any_neighboring_county = {
+				holder ?= { target_is_same_character_or_above = scope:elector_status_wp_me }
+			}
+		}
+	}
+	this != scope:elector_status_wp_def.top_liege.capital_county.duchy
+	trigger_if = {
+		limit = { scope:elector_status_wp_def.top_liege.primary_title.tier >= tier_empire }
+		empire != scope:elector_status_wp_def.top_liege.capital_county.empire
+	}
+	trigger_if = {
+		limit = { scope:elector_status_wp_def.top_liege.primary_title.tier = tier_kingdom }
+		kingdom != scope:elector_status_wp_def.top_liege.primary_title
+	}
+	elector_status_wp_borders_me_or_water_trigger = yes
+}
+
+elector_status_wp_imperial_expedition_cb_title_trigger = {
+	tier = tier_duchy
+	OR = {
+		any_this_title_or_de_jure_above = { holder ?= scope:elector_status_wp_me.liege }
+		any_title_to_title_neighboring_duchy = { holder.top_liege ?= scope:elector_status_wp_me.liege }
+	}
+}
+
+elector_status_wp_china_seize_duchy_cb_title_trigger = {
+	tier = tier_duchy
+	elector_status_wp_borders_me_trigger = yes
+}
+
+elector_status_wp_china_seize_county_cb_title_trigger = {
+	tier = tier_county
+	elector_status_wp_borders_me_trigger = yes
+}
+
+# Mirrors is_allowed_claim_title in vanilla claim_cb. Requires scope:elector_status_wp_claimant.
+elector_status_wp_claim_title_trigger = {
+	is_titular = no
+	save_temporary_scope_as = elector_status_wp_claimed_title
+	scope:elector_status_wp_claimant = {
+		is_incapable = no
+		is_hostage = no
+		tgp_is_any_minister = no
+		NAND = {
+			liege = scope:elector_status_wp_me
+			any_character_war = {
+				casus_belli = {
+					any_target_title = { this = scope:elector_status_wp_claimed_title }
+				}
+			}
+		}
+		trigger_if = {
+			limit = { scope:elector_status_wp_def.culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+			valid_for_byz_succession_trigger = yes
+			is_eunuch_trigger = no
+			NOT = { has_trait = celibate }
+		}
+	}
+	# Someone else's claim: minors, and claimants whose rite weakens their gender's claims,
+	# only work against a weak holder.
+	trigger_if = {
+		limit = { scope:elector_status_wp_claimant != scope:elector_status_wp_me }
+		scope:elector_status_wp_claimant = {
+			# The player's own prisoners are only listed as recruits, who must be released first.
+			OR = {
+				is_imprisoned = no
+				has_global_variable = elector_status_wp_recruits
+			}
+			OR = {
+				is_adult = yes
+				NOT = {
+					is_weak_claimant_due_to_gender_trigger = {
+						RITE = scope:elector_status_wp_me.rite
+						CHARACTER = scope:elector_status_wp_claimant
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				NAND = {
+					scope:elector_status_wp_claimant = {
+						is_adult = yes
+					}
+					NOT = {
+						is_weak_claimant_due_to_gender_trigger = {
+							RITE = scope:elector_status_wp_me.rite
+							CHARACTER = scope:elector_status_wp_claimant
+						}
+					}
+				}
+			}
+			holder = {
+				save_temporary_scope_as = elector_status_wp_title_holder
+				OR = {
+					has_trait = incapable
+					is_adult = no
+					is_weak_claimant_due_to_gender_trigger = {
+						RITE = scope:elector_status_wp_me.rite
+						CHARACTER = scope:elector_status_wp_title_holder
+					}
+				}
+			}
+		}
+	}
+}
+
+# Scope: a claimed title. After losing it (ALL = yes: and every other title being
+# pressed), does the holder still have a title of the same rank?
+elector_status_wp_holder_keeps_rank_trigger = {
+	save_temporary_scope_as = elector_status_wp_lost_title
+	holder = {
+		any_held_title = {
+			this != scope:elector_status_wp_lost_title
+			tier >= scope:elector_status_wp_lost_title.tier
+			trigger_if = {
+				limit = { always = $ALL$ }
+				NOT = {
+					is_target_in_local_variable_list = {
+						name = elector_status_wp_pressed
+						target = this
+					}
+				}
+			}
+		}
+	}
+}

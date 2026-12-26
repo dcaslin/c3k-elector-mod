@@ -1,0 +1,25 @@
+﻿# Opens the War Planner's world view.
+elector_status_wp_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	title = elector_status_wp_decision
+	desc = elector_status_wp_decision_desc
+	selection_tooltip = elector_status_wp_decision_tooltip
+	confirm_text = elector_status_wp_decision_confirm
+	decision_group_type = decisions
+
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		is_landed = yes
+	}
+
+	effect = {
+		custom_tooltip = elector_status_wp_decision_effect
+		hidden_effect = { elector_status_wp_open_world_effect = yes }
+	}
+
+	ai_will_do = { base = 0 }
+}

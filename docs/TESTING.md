@@ -58,6 +58,44 @@ Hook: weak, usable now
 "(vote forced)" uses the same engine check as the election window's forced-vote note. It
 means *someone* controls that vote, not necessarily you.
 
+## War Planner
+
+Open it with the decision, or right-click a ruler → **War Planner**.
+
+| # | Case | Expected |
+|---|---|---|
+| W1 | Take the decision | One row per ruler, largest gain first |
+| W2 | **All options** on a row, then **All rulers** | Every war against that ruler, then back to the world list |
+| W3 | Each **Show** filter and **Minimum gain** | Only matching wars are listed; an empty result says so |
+| W4 | **Declare War** on a row | The vanilla window opens for that ruler and offers the listed war |
+| W5 | Pick that war in the vanilla window and read its victory effects | The land transferred matches the row |
+| W6 | Win a listed war with full demands | Your realm grows by the number shown (press **Refresh** before declaring; the map may have changed) |
+| W7 | A ruler you have a truce with | "You have a truce" on the row; **Hide truces** removes it |
+| W8 | A "?" row in a ruler's list | The tooltip says the planner can't work out the gain |
+| W9 | Press **B** on the map, then again | The planner opens on every ruler, then closes |
+| W10 | Press **B** while typing in the character finder | The planner stays closed |
+| W11 | **Claimants to recruit**, then **Would join**; click **Invite** on a row | The invite window opens for that person and says they will accept |
+| W12 | Send that invite, then look at **Wars to declare** → **Claimants** | A claim war for that person with the promised gain |
+| W13 | **To abduct** → **Abduct** (needs the Kidnapper perk) | The abduct window opens for that person |
+| W14 | After an abduction: **My prisoners** → **Release** with Recruit ticked | They join your court and their claims appear under **Wars to declare** |
+
+If W6 is off, note the war type, the target title, both rulers, and the before and after
+county counts.
+
+## Character Booster
+
+| # | Case | Expected |
+|---|---|---|
+| B1 | Click **Booster** at the bottom left, twice | The window opens on you, then closes |
+| B2 | Any button while paused, several times quickly | The value changes at once; the window stays open |
+| B3 | Drag the window by its title bar | It moves and stays there |
+| B4 | **My heir**, **My spouse**, **My character** | Portrait, name, and numbers switch to that character |
+| B5 | Right-click someone → **Character Booster** | The window opens on them with no Send step |
+| B6 | **Traits** tab | Only traits they have; a full track's buttons are greyed out |
+| B7 | **Max all existing traits** | Every listed track reads 100 / 100, except scars |
+| B8 | Hover **Collect**, then click it | Your gold rises by the amount shown, one banner appears, and the button goes away |
+| B9 | After B8, check an elector you have a hook on | The hook is still usable |
+
 ## Afterwards
 
 ```sh

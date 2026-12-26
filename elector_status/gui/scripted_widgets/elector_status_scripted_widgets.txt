@@ -1,0 +1,2 @@
+﻿gui/elector_status_war_planner.gui = elector_status_war_planner_window
+gui/elector_status_war_planner.gui = elector_status_war_planner_hotkey

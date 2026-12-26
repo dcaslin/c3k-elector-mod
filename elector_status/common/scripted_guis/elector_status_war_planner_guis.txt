@@ -1,0 +1,180 @@
+﻿# Buttons of the War Planner window. root = the player.
+
+elector_status_wp_refresh_gui = {
+	scope = character
+	effect = { elector_status_wp_refresh_effect = yes }
+}
+
+elector_status_wp_close_gui = {
+	scope = character
+	effect = { elector_status_wp_close_effect = yes }
+}
+
+elector_status_wp_world_gui = {
+	scope = character
+	effect = { elector_status_wp_open_world_effect = yes }
+}
+
+elector_status_wp_ruler_gui = {
+	scope = character
+	saved_scopes = { planner_ruler }
+	effect = { elector_status_wp_open_ruler_effect = { TARGET = scope:planner_ruler } }
+}
+
+# Opens the vanilla Declare War window. The player still picks the war and confirms it.
+elector_status_wp_declare_gui = {
+	scope = character
+	saved_scopes = { planner_ruler }
+	is_valid = {
+		scope:planner_ruler = { is_alive = yes }
+		NOT = { is_at_war_with = scope:planner_ruler }
+	}
+	effect = {
+		open_interaction_window = {
+			interaction = declare_war_interaction
+			actor = root
+			recipient = scope:planner_ruler
+		}
+	}
+}
+
+elector_status_wp_min_gui = {
+	scope = character
+	saved_scopes = { min }
+	effect = {
+		set_global_variable = { name = elector_status_wp_min value = scope:min }
+		elector_status_wp_refresh_effect = yes
+	}
+}
+
+elector_status_wp_group_gui = {
+	scope = character
+	saved_scopes = { group }
+	effect = {
+		set_global_variable = { name = elector_status_wp_group value = scope:group }
+		elector_status_wp_refresh_effect = yes
+	}
+}
+
+elector_status_wp_truces_gui = {
+	scope = character
+	effect = {
+		if = {
+			limit = { has_global_variable = elector_status_wp_hide_truces }
+			remove_global_variable = elector_status_wp_hide_truces
+		}
+		else = { set_global_variable = { name = elector_status_wp_hide_truces value = yes } }
+		elector_status_wp_refresh_effect = yes
+	}
+}
+
+# The B key: opens the world view, or closes the window.
+elector_status_wp_toggle_gui = {
+	scope = character
+	effect = {
+		if = {
+			limit = { has_global_variable = elector_status_wp_open }
+			elector_status_wp_close_effect = yes
+		}
+		else = { elector_status_wp_open_world_effect = yes }
+	}
+}
+
+# Switches between wars and recruits.
+elector_status_wp_wars_gui = {
+	scope = character
+	effect = {
+		remove_global_variable = elector_status_wp_recruits
+		elector_status_wp_refresh_effect = yes
+	}
+}
+
+elector_status_wp_recruits_gui = {
+	scope = character
+	effect = {
+		set_global_variable = { name = elector_status_wp_recruits value = yes }
+		elector_status_wp_refresh_effect = yes
+	}
+}
+
+elector_status_wp_route_gui = {
+	scope = character
+	saved_scopes = { route }
+	effect = {
+		set_global_variable = { name = elector_status_wp_route value = scope:route }
+		elector_status_wp_refresh_effect = yes
+	}
+}
+
+# These only open the vanilla window for the action. The player still confirms it there.
+elector_status_wp_join_gui = {
+	scope = character
+	saved_scopes = { recruit }
+	is_valid = {
+		is_character_interaction_valid = {
+			recipient = scope:recruit
+			interaction = invite_to_court_interaction
+		}
+	}
+	effect = {
+		open_interaction_window = {
+			interaction = invite_to_court_interaction
+			actor = root
+			recipient = scope:recruit
+		}
+	}
+}
+
+elector_status_wp_guest_gui = {
+	scope = character
+	saved_scopes = { recruit }
+	is_valid = {
+		is_character_interaction_valid = {
+			recipient = scope:recruit
+			interaction = recruit_guest_interaction
+		}
+	}
+	effect = {
+		open_interaction_window = {
+			interaction = recruit_guest_interaction
+			actor = root
+			recipient = scope:recruit
+		}
+	}
+}
+
+elector_status_wp_prisoner_gui = {
+	scope = character
+	saved_scopes = { recruit }
+	is_valid = {
+		is_character_interaction_valid = {
+			recipient = scope:recruit
+			interaction = release_from_prison_interaction
+		}
+	}
+	effect = {
+		open_interaction_window = {
+			interaction = release_from_prison_interaction
+			actor = root
+			recipient = scope:recruit
+		}
+	}
+}
+
+elector_status_wp_abduct_gui = {
+	scope = character
+	saved_scopes = { recruit }
+	is_valid = {
+		is_character_interaction_valid = {
+			recipient = scope:recruit
+			interaction = start_abduct
+		}
+	}
+	effect = {
+		open_interaction_window = {
+			interaction = start_abduct
+			actor = root
+			recipient = scope:recruit
+		}
+	}
+}

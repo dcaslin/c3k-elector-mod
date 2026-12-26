@@ -1,0 +1,46 @@
+﻿# How much each button adds. Change a number here and the button and its label both follow.
+
+# Dynasty renown
+character_booster_renown_small = 100
+character_booster_renown_medium = 1000
+character_booster_renown_large = 5000
+
+character_booster_prestige_small = 100
+character_booster_prestige_medium = 1000
+character_booster_prestige_large = 5000
+
+character_booster_piety_small = 100
+character_booster_piety_medium = 1000
+character_booster_piety_large = 5000
+
+character_booster_gold_small = 100
+character_booster_gold_medium = 1000
+character_booster_gold_large = 5000
+
+character_booster_legitimacy_small = 50
+character_booster_legitimacy_medium = 100
+character_booster_legitimacy_large = 500
+
+character_booster_dread_small = 10
+character_booster_dread_medium = 50
+character_booster_dread_large = 100
+
+# Stress removed
+character_booster_stress_small = 25
+character_booster_stress_medium = 100
+character_booster_stress_large = 300
+
+# Each attribute, including the All Attributes row
+character_booster_attribute_small = 1
+character_booster_attribute_medium = 5
+character_booster_attribute_large = 10
+
+# Lifestyle experience (1000 = 1 perk point)
+character_booster_lifestyle_small = 500
+character_booster_lifestyle_medium = 1000
+character_booster_lifestyle_large = 5000
+
+# Trait experience (every track goes from 0 to 100)
+character_booster_trait_small = 20
+character_booster_trait_medium = 50
+character_booster_trait_large = 100

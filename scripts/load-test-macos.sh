@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Headless CK3 load test for the installed Elector Status mod.
+# Headless CK3 load test for one installed mod from this repo.
 #
 # Launches CK3 with only this mod enabled, runs the `script_docs` console
 # command (which forces full database load, then exits), and checks error.log.
@@ -13,11 +13,15 @@
 # and a copy of the test's logs in .context/load-test/ (gitignored).
 #
 # Requires: Steam running, CK3 not running, mod installed (scripts/install-macos.sh).
-# Usage: scripts/load-test-macos.sh
+# Usage: scripts/load-test-macos.sh [elector_status|character_booster]   (default elector_status)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-MOD_ID="elector_status"
+MOD_ID="${1:-elector_status}"
+case "$MOD_ID" in
+	elector_status|character_booster) ;;
+	*) echo "error: unknown mod: $MOD_ID" >&2; exit 2 ;;
+esac
 
 _env_user_dir="${CK3_USER_DIR:-}"
 _env_game_dir="${CK3_GAME_DIR:-}"
@@ -33,10 +37,10 @@ DLC_LOAD="$CK3_USER_DIR/dlc_load.json"
 OUT_DIR="$REPO_DIR/.context/load-test"
 
 [[ -x "$CK3_BIN" ]] || { echo "error: CK3 binary not found: $CK3_BIN" >&2; exit 1; }
-[[ -f "$CK3_USER_DIR/mod/$MOD_ID.mod" ]] || { echo "error: mod not installed; run scripts/install-macos.sh" >&2; exit 1; }
+[[ -f "$CK3_USER_DIR/mod/$MOD_ID.mod" ]] || { echo "error: mod not installed; run scripts/install-macos.sh $MOD_ID" >&2; exit 1; }
 if pgrep -xq ck3; then echo "error: CK3 is running; quit it first" >&2; exit 1; fi
 if ! diff -rq "$REPO_DIR/$MOD_ID" "$CK3_USER_DIR/mod/$MOD_ID" >/dev/null; then
-	echo "error: installed copy differs from repo; run scripts/install-macos.sh" >&2
+	echo "error: installed copy differs from repo; run scripts/install-macos.sh $MOD_ID" >&2
 	exit 1
 fi
 

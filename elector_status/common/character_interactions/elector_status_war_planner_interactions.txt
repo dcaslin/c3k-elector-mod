@@ -1,0 +1,38 @@
+﻿# Opens the War Planner. On a ruler: every war against their realm.
+# On yourself: the best war against each ruler in the world.
+elector_status_wp_interaction = {
+	category = interaction_category_hostile
+	icon = declare_war_interaction
+	desc = elector_status_wp_interaction_desc
+
+	auto_accept = yes
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	show_effects_in_notification = no
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		OR = {
+			scope:recipient = scope:actor
+			scope:recipient = {
+				is_ruler = yes
+				NOT = { target_is_liege_or_above = scope:actor }
+			}
+		}
+	}
+
+	# Players only; the AI never considers this interaction.
+	is_available = {
+		is_ai = no
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { this = scope:recipient }
+				elector_status_wp_open_world_effect = yes
+			}
+			else = { elector_status_wp_open_ruler_effect = { TARGET = scope:recipient } }
+		}
+	}
+}

@@ -1,28 +1,29 @@
 #!/usr/bin/env bash
-# Install the Elector Status mod into the stable local CK3 mod directory.
+# Install one of this repo's mods into the stable local CK3 mod directory.
 #
-# Copies ./elector_status to "$CK3_USER_DIR/mod/elector_status" and writes
-# "$CK3_USER_DIR/mod/elector_status.mod" pointing at that copy. CK3 never
-# points at this (possibly ephemeral) workspace.
+# Copies ./<mod> to "$CK3_USER_DIR/mod/<mod>" and writes "$CK3_USER_DIR/mod/<mod>.mod"
+# pointing at that copy. CK3 never points at this (possibly ephemeral) workspace.
 #
-# Usage: scripts/install-macos.sh [--dry-run] [--skip-validate]
+# Usage: scripts/install-macos.sh [elector_status|character_booster] [--dry-run] [--skip-validate]
+# The default mod is elector_status.
 # Config: env vars or config/local.env (see config/local.env.example).
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MOD_ID="elector_status"
-SRC_DIR="$REPO_DIR/$MOD_ID"
 
 DRY_RUN=0
 SKIP_VALIDATE=0
 for arg in "$@"; do
 	case "$arg" in
+		elector_status|character_booster) MOD_ID="$arg" ;;
 		--dry-run) DRY_RUN=1 ;;
 		--skip-validate) SKIP_VALIDATE=1 ;;
 		-h|--help) sed -n '2,10p' "$0"; exit 0 ;;
 		*) echo "Unknown argument: $arg" >&2; exit 2 ;;
 	esac
 done
+SRC_DIR="$REPO_DIR/$MOD_ID"
 
 # Env vars set by the caller win over config/local.env.
 _env_user_dir="${CK3_USER_DIR:-}"
@@ -70,4 +71,5 @@ rsync -a --delete --exclude '.DS_Store' "$SRC_DIR/" "$DEST_DIR/"
 	printf 'path="%s"\n' "$DEST_DIR"
 } > "$DEST_MOD_FILE"
 
-echo "Installed. Enable \"Elector Status\" in your CK3 launcher playset."
+MOD_NAME="$(sed -n 's/^name="\(.*\)"$/\1/p' "$SRC_DIR/descriptor.mod")"
+echo "Installed. Enable \"$MOD_NAME\" in your CK3 launcher playset."

@@ -1,0 +1,1074 @@
+﻿# Buttons of the Character Booster window.
+# Boost buttons: root = the selected character, scope:size = flag:small / medium / large.
+# force_character_skill_recalculation: without it, skills only change at the next daily
+# tick, so nothing would seem to happen while the game is paused.
+
+### Resources ###
+
+character_booster_renown = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+		exists = dynasty
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = renown }
+		dynasty = { add_dynasty_prestige = scope:amount }
+	}
+}
+
+character_booster_prestige = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = prestige }
+		add_prestige = scope:amount
+	}
+}
+
+character_booster_piety = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = piety }
+		add_piety = scope:amount
+	}
+}
+
+character_booster_gold = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = gold }
+		add_gold = scope:amount
+	}
+}
+
+character_booster_legitimacy = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+		has_legitimacy = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = legitimacy }
+		add_legitimacy = scope:amount
+	}
+}
+
+character_booster_dread = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+		is_ruler = yes
+		dread < 100
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = dread }
+		add_dread = scope:amount
+	}
+}
+
+character_booster_stress = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+		stress > 0
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = stress }
+		add_stress = { value = scope:amount multiply = -1 }
+	}
+}
+
+### Attributes ###
+
+character_booster_skill_diplomacy = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_diplomacy_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_skill_martial = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_martial_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_skill_stewardship = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_stewardship_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_skill_intrigue = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_intrigue_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_skill_learning = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_learning_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_skill_prowess = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_prowess_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_skill_all = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = attribute }
+		add_diplomacy_skill = scope:amount
+		add_martial_skill = scope:amount
+		add_stewardship_skill = scope:amount
+		add_intrigue_skill = scope:amount
+		add_learning_skill = scope:amount
+		add_prowess_skill = scope:amount
+		force_character_skill_recalculation = yes
+	}
+}
+
+### Lifestyles ###
+
+character_booster_lifestyle_diplomacy = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_diplomacy_lifestyle_xp = scope:amount
+	}
+}
+
+character_booster_lifestyle_martial = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_martial_lifestyle_xp = scope:amount
+	}
+}
+
+character_booster_lifestyle_stewardship = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_stewardship_lifestyle_xp = scope:amount
+	}
+}
+
+character_booster_lifestyle_intrigue = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_intrigue_lifestyle_xp = scope:amount
+	}
+}
+
+character_booster_lifestyle_learning = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_learning_lifestyle_xp = scope:amount
+	}
+}
+
+character_booster_lifestyle_wanderer = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_dlc_feature = wandering_nobles }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_wanderer_lifestyle_xp = scope:amount
+	}
+}
+
+character_booster_lifestyle_all = {
+	scope = character
+	saved_scopes = { size }
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = lifestyle }
+		add_diplomacy_lifestyle_xp = scope:amount
+		add_martial_lifestyle_xp = scope:amount
+		add_stewardship_lifestyle_xp = scope:amount
+		add_intrigue_lifestyle_xp = scope:amount
+		add_learning_lifestyle_xp = scope:amount
+		if = {
+			limit = { has_dlc_feature = wandering_nobles }
+			add_wanderer_lifestyle_xp = scope:amount
+		}
+	}
+}
+
+### Traits ###
+
+character_booster_trait_lifestyle_blademaster = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_blademaster }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_blademaster value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_blademaster value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_hunter_hunter = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_hunter }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_hunter track = hunter value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_hunter track = hunter value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_hunter_falconer = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_hunter }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_hunter track = falconer value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_hunter track = falconer value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_mystic = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_mystic }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_mystic value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_mystic value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_reveler = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_reveler }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_reveler value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_reveler value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_physician = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_physician }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_physician value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_physician value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_poet = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_poet }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_poet value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_poet value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_tourney_participant_foot = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = tourney_participant }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = tourney_participant track = foot value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = tourney_participant track = foot value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_tourney_participant_bow = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = tourney_participant }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = tourney_participant track = bow value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = tourney_participant track = bow value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_tourney_participant_horse = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = tourney_participant }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = tourney_participant track = horse value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = tourney_participant track = horse value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_tourney_participant_wit = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = tourney_participant }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = tourney_participant track = wit value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = tourney_participant track = wit value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_traveler_travel = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_traveler }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_traveler track = travel value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_traveler track = travel value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_traveler_danger = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_traveler }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_traveler track = danger value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_traveler track = danger value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_scarred = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = scarred }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = scarred track = scarred value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = scarred track = scarred value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_pilgrim = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = pilgrim }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = pilgrim value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = pilgrim value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_devoted_monastic = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = devoted }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = devoted track = monastic value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = devoted track = monastic value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_peasant_leader = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = peasant_leader }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = peasant_leader value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = peasant_leader value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_gallowsbait_bandit = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = gallowsbait }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = gallowsbait track = bandit value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = gallowsbait track = bandit value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_gallowsbait_trickster = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = gallowsbait }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = gallowsbait track = trickster value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = gallowsbait track = trickster value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_gallowsbait_thief = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = gallowsbait }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = gallowsbait track = thief value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = gallowsbait track = thief value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_gallowsbait_poacher = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = gallowsbait }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = gallowsbait track = poacher value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = gallowsbait track = poacher value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_gallowsbait_marauder = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = gallowsbait }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = gallowsbait track = marauder value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = gallowsbait track = marauder value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_logistician = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = logistician }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = logistician value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = logistician value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_military_engineer = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = military_engineer }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = military_engineer value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = military_engineer value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_aggressive_attacker = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = aggressive_attacker }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = aggressive_attacker value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = aggressive_attacker value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_unyielding_defender = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = unyielding_defender }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = unyielding_defender value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = unyielding_defender value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_forder = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = forder }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = forder value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = forder value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_flexible_leader = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = flexible_leader }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = flexible_leader value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = flexible_leader value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_desert_warrior = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = desert_warrior }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = desert_warrior value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = desert_warrior value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_jungle_stalker = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = jungle_stalker }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = jungle_stalker value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = jungle_stalker value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_reaver = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = reaver }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = reaver value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = reaver value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_reckless = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = reckless }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = reckless value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = reckless value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_holy_warrior = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = holy_warrior }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = holy_warrior value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = holy_warrior value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_open_terrain_expert = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = open_terrain_expert }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = open_terrain_expert value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = open_terrain_expert value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_rough_terrain_expert = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = rough_terrain_expert }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = rough_terrain_expert value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = rough_terrain_expert value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_forest_fighter = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = forest_fighter }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = forest_fighter value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = forest_fighter value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_cautious_leader = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = cautious_leader }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = cautious_leader value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = cautious_leader value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_organizer = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = organizer }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = organizer value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = organizer value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_winter_soldier = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = winter_soldier }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = winter_soldier value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = winter_soldier value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_charioteer_blue = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = charioteer_blue }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = charioteer_blue value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = charioteer_blue value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_charioteer_green = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = charioteer_green }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = charioteer_green value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = charioteer_green value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_charioteer_white = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = charioteer_white }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = charioteer_white value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = charioteer_white value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_charioteer_red = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = charioteer_red }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = charioteer_red value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = charioteer_red value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_governor = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = governor }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = governor value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = governor value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_violet_poet = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = violet_poet }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = violet_poet value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = violet_poet value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_knight_errant = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = knight_errant }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = knight_errant value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = knight_errant value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_the_wake = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = the_wake }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = the_wake value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = the_wake value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_confucian_education = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = confucian_education }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = confucian_education value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = confucian_education value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_lifestyle_scholar = {
+	scope = character
+	saved_scopes = { size }
+	is_shown = { has_trait = lifestyle_scholar }
+	is_valid = {
+		is_alive = yes
+		has_trait_xp = { trait = lifestyle_scholar value < 100 }
+	}
+	effect = {
+		character_booster_amount_effect = { ROW = trait }
+		add_trait_xp = { trait = lifestyle_scholar value = scope:amount }
+		force_character_skill_recalculation = yes
+	}
+}
+
+character_booster_trait_max_all = {
+	scope = character
+	is_valid = {
+		is_alive = yes
+	}
+	effect = {
+		character_booster_max_all_traits_effect = yes
+		force_character_skill_recalculation = yes
+	}
+}
+
+### Window. root = the player ###
+
+character_booster_toggle = {
+	scope = character
+	effect = {
+		if = {
+			limit = { has_global_variable = character_booster_open }
+			remove_global_variable = character_booster_open
+		}
+		else = { character_booster_open_effect = { TARGET = root } }
+	}
+}
+
+character_booster_select_self = {
+	scope = character
+	effect = { character_booster_select_effect = { TARGET = root } }
+}
+
+character_booster_select_heir = {
+	scope = character
+	is_valid = { exists = player_heir }
+	effect = { character_booster_select_effect = { TARGET = root.player_heir } }
+}
+
+character_booster_select_spouse = {
+	scope = character
+	is_valid = { exists = primary_spouse }
+	effect = { character_booster_select_effect = { TARGET = root.primary_spouse } }
+}
+
+### Demand Payment from everyone who can pay in full. root = the player ###
+
+character_booster_collect = {
+	scope = character
+	is_shown = { character_booster_collect_count > 0 }
+	effect = { character_booster_collect_effect = yes }
+}
